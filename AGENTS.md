@@ -109,7 +109,7 @@ Consult these guides before working on related tasks:
 
 ### 3.2 Style
 
-- Prettier config is authoritative: tabs, single quotes.
+- Prettier config is authoritative: Astro docs defaults (2 spaces, double quotes).
 - Components: `PascalCase.astro` in `src/components/`; pages: lowercase file names in `src/pages/`.
 - TypeScript functions: `camelCase`; constants: `UPPER_SNAKE_CASE`.
 - All component props typed with an exported `interface Props` in the frontmatter script.
