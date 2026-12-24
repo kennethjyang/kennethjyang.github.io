@@ -1,0 +1,2 @@
+          runtime: node@lts
+          require-lockfile: true
