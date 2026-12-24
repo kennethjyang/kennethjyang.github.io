@@ -36,7 +36,7 @@ Static site, no backend, no auth. Everything shipped to `dist/` is public — th
 - **Never rebase under any circumstance without explicit agreement from the user.** Never assume your decision is correct.
 - **Never amend a commit.** Use additional commits instead.
 - Never force push.
-- **Skill execution is implied authorization.** When a skill is executing — standalone or as part of a chained workflow — the skill's own directives constitute the user's authorization for the git operations it performs (staging, committing, pushing, and opening a PR on the branch it created). Do not halt to request explicit agreement for these. The prohibitions above (rebase, amend, force-push) still apply and are never implied by skill execution.
+- **Skill execution is NOT implied authorization for branches, pushes, or PRs.** A skill's directives do not authorize creating a branch, pushing, or opening a PR. Do these only when the user explicitly asks. Never commit directly to `main`.
 
 ### 1.4 Core Principles
 
@@ -167,16 +167,18 @@ chore: pin all dependencies in pnpm-lock.yaml
 
 - Main branch is `main`.
 - Feature branches: `feat/<short-desc>` or `fix/<short-desc>`.
-- Never commit directly to `main`. Always create a feature branch first, then open a PR targeting `main`.
+- **Do not create a new branch** unless (a) the current branch is `main`, or (b) the user explicitly asks for a new branch. If already on a non-`main` branch, work on that branch as-is — do not branch off it or rename it.
+- When on `main` and a change is requested, create a feature branch first instead of editing `main` directly.
+- Never push or open a PR unless the user explicitly asks. Leave changes unpushed / uncommitted-on-remote; report what was changed and let the user decide.
 
 ### 5.2.1 Agent Workflow
 
-When auditing or modifying AGENTS.md (or any file):
+Default workflow (no branch, push, or PR unless the user asks):
 
-1. Create a feature branch: `git checkout -b docs/<short-desc>` (or `feat/`, `fix/`).
-2. Make changes and commit on the feature branch.
-3. Push the feature branch and open a PR with `gh pr create --base main`.
-4. Never commit or push directly to `main` or `master`.
+1. Check the current branch. If on `main`, create a feature branch (`git checkout -b docs/<short-desc>`, or `feat/`/`fix/`); if already on a non-`main` branch, stay on it.
+2. Make changes and verify (`pnpm format:check`, `pnpm check`, `pnpm build`).
+3. Stop. Do not push and do not open a PR unless the user explicitly asks. Report the branch, files changed, and verification results.
+4. Never commit or push directly to `main` or `master` — but also never assume the user wants a commit/push at all; commit only when asked, or when a skill explicitly requires it and the user has agreed to that skill's workflow for this task.
 
 ### 5.3 Code Review
 
@@ -235,4 +237,4 @@ Discovery notes about the codebase.
 - [ ] Preview smoke test done.
 - [ ] No hardcoded secrets or client-side secrets introduced.
 - [ ] No adapter/`base`/`site` added.
-- [ ] Change is on a feature branch with a PR targeting `main`, not committed to `main`.
+- [ ] Change is not on `main` (branch created only if starting on `main` or user asked); no push/PR was made unless the user explicitly asked.
