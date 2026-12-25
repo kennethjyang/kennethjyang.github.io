@@ -1,0 +1,26 @@
+---
+import type { EducationEntry } from "../data/cv";
+
+interface Props {
+  entry: EducationEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="card bg-base-100 shadow mb-4">
+  <div class="card-body gap-1">
+    <h3 class="card-title text-base">
+      {entry.institution}
+      {entry.location && (
+        <span class="font-normal opacity-70">— {entry.location}</span>
+      )}
+    </h3>
+    <p class="text-sm italic opacity-80">{entry.program}</p>
+    <ul class="text-sm list-disc list-inside">
+      {entry.details.map((detail) => (
+        <li>{detail}</li>
+      ))}
+    </ul>
+  </div>
+</article>

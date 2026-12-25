@@ -1,0 +1,25 @@
+---
+import type { Publication } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  publication: Publication;
+}
+
+const { publication } = Astro.props;
+---
+
+<article class="card bg-base-100 shadow mb-4">
+  <div class="card-body gap-1">
+    <h3 class="card-title text-base">{publication.title}</h3>
+    <p class="text-sm italic opacity-80">{publication.venue}</p>
+    <p class="text-sm">
+      <InlineSegments segments={publication.citation} />
+    </p>
+    {publication.extra && (
+      <p class="text-sm">
+        <InlineSegments segments={publication.extra} />
+      </p>
+    )}
+  </div>
+</article>

@@ -2,6 +2,30 @@
 import { Image } from "astro:assets";
 import master from "../assets/master.avif";
 import "../styles/global.css";
+import CvSection from "../components/CvSection.astro";
+import WorkEntry from "../components/WorkEntry.astro";
+import EducationEntry from "../components/EducationEntry.astro";
+import PublicationEntry from "../components/PublicationEntry.astro";
+import DatedEntry from "../components/DatedEntry.astro";
+import ResumeWorkEntry from "../components/ResumeWorkEntry.astro";
+import ResumeEducationEntry from "../components/ResumeEducationEntry.astro";
+import ResumeFellowshipRow from "../components/ResumeFellowshipRow.astro";
+import Achievement from "../components/Achievement.astro";
+import {
+  summary,
+  contacts,
+  workExperience,
+  education,
+  publications,
+  conferences,
+  fellowships,
+  awards,
+  resumeEducation,
+  resumePublications,
+  resumeWork,
+  resumeFellowshipsAndAwards,
+  resumeAchievements,
+} from "../data/cv";
 ---
 
 <html lang="en">
@@ -14,7 +38,7 @@ import "../styles/global.css";
     <title>Kenneth J. Yang</title>
   </head>
   <body>
-    <div class="hero bg-base-200 min-h-screen">
+    <div class="hero bg-base-200 min-h-screen print:hidden">
       <div class="hero-content flex-col lg:flex-row">
         <Image
           alt="Master"
@@ -69,5 +93,145 @@ import "../styles/global.css";
         </div>
       </div>
     </div>
+
+    <main class="container mx-auto px-4 pb-16 max-w-4xl">
+      <div class="flex flex-wrap items-center justify-between gap-4 mt-12">
+        <div role="tablist" class="tabs tabs-lift">
+          <input
+            type="radio"
+            name="cv-view"
+            role="tab"
+            class="tab"
+            aria-label="Full CV"
+            id="cv-full"
+            checked
+          />
+          <div class="tab-content bg-base-100 border-base-300 p-6">
+            <h1 class="text-3xl font-bold mb-4">Kenneth J. Yang's CV</h1>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 mb-6">
+              {contacts.map((contact) => (
+                <li>
+                  <a
+                    href={contact.href}
+                    class="link link-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {contact.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <CvSection title="Summary">
+              <p>{summary}</p>
+            </CvSection>
+            <CvSection title="Work Experience">
+              {workExperience.map((entry) => (
+                <WorkEntry entry={entry} />
+              ))}
+            </CvSection>
+            <CvSection title="Education">
+              {education.map((entry) => (
+                <EducationEntry entry={entry} />
+              ))}
+            </CvSection>
+            <CvSection title="Publications">
+              {publications.map((publication) => (
+                <PublicationEntry publication={publication} />
+              ))}
+            </CvSection>
+            <CvSection title="Conferences & Talks">
+              <ul>
+                {conferences.map((entry) => (
+                  <DatedEntry entry={entry} />
+                ))}
+              </ul>
+            </CvSection>
+            <CvSection title="Fellowships & Scholarships">
+              <ul>
+                {fellowships.map((entry) => (
+                  <DatedEntry entry={entry} />
+                ))}
+              </ul>
+            </CvSection>
+            <CvSection title="Awards">
+              <ul>
+                {awards.map((entry) => (
+                  <DatedEntry entry={entry} />
+                ))}
+              </ul>
+            </CvSection>
+          </div>
+          <input
+            type="radio"
+            name="cv-view"
+            role="tab"
+            class="tab"
+            aria-label="Condensed Resume"
+            id="cv-resume"
+          />
+          <div class="tab-content bg-base-100 border-base-300 p-6">
+            <h1 class="text-3xl font-bold mb-4">Kenneth J. Yang</h1>
+            <ul class="flex flex-wrap gap-x-4 gap-y-1 mb-6">
+              {contacts.map((contact) => (
+                <li>
+                  <a
+                    href={contact.href}
+                    class="link link-primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {contact.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <CvSection title="Education">
+              {resumeEducation.map((entry) => (
+                <ResumeEducationEntry entry={entry} />
+              ))}
+            </CvSection>
+            <CvSection title="Publications">
+              {resumePublications.map((publication) => (
+                <PublicationEntry publication={publication} />
+              ))}
+            </CvSection>
+            <CvSection title="Recent Work Experience">
+              {resumeWork.map((entry) => (
+                <ResumeWorkEntry entry={entry} />
+              ))}
+            </CvSection>
+            <CvSection title="Fellowships and Awards">
+              <ul>
+                {resumeFellowshipsAndAwards.map((row) => (
+                  <ResumeFellowshipRow row={row} />
+                ))}
+              </ul>
+            </CvSection>
+            <CvSection title="Highlighted Personal Achievements">
+              <ul class="list-disc list-inside">
+                {resumeAchievements.map((achievement) => (
+                  <Achievement achievement={achievement} />
+                ))}
+              </ul>
+            </CvSection>
+          </div>
+        </div>
+        <button
+          id="cv-download"
+          type="button"
+          class="btn btn-primary print:hidden"
+        >
+          Download / Print
+        </button>
+      </div>
+    </main>
+
+    <script>
+      const downloadButton = document.querySelector("#cv-download");
+      downloadButton?.addEventListener("click", () => {
+        window.print();
+      });
+    </script>
   </body>
 </html>

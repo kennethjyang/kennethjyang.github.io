@@ -1,0 +1,33 @@
+---
+import type { WorkEntry } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="card bg-base-100 shadow mb-4">
+  <div class="card-body gap-2">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+      <h3 class="card-title text-base">{entry.title}</h3>
+      <span class="text-sm opacity-70">
+        {entry.start} — {entry.end}
+      </span>
+    </div>
+    {entry.group && (
+      <p class="text-sm italic opacity-80">
+        <InlineSegments segments={entry.group} />
+      </p>
+    )}
+    <p class="text-sm italic opacity-80">{entry.location}</p>
+    {entry.adviser && <p class="text-sm italic opacity-80">{entry.adviser}</p>}
+    <div class="text-sm">
+      <p>
+        <InlineSegments segments={entry.description} />
+      </p>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,17 @@
+---
+import type { Achievement } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  achievement: Achievement;
+}
+
+const { achievement } = Astro.props;
+---
+
+<li class="py-1">
+  <InlineSegments segments={achievement.segments} />{" "}
+  {achievement.tags.map((tag) => (
+    <span class="badge badge-sm badge-outline ml-1">{tag}</span>
+  ))}
+</li>
