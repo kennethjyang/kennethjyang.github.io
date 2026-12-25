@@ -36,9 +36,70 @@ import {
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>Kenneth J. Yang</title>
+    <script is:inline>
+      document.documentElement.dataset.theme = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches
+        ? "dark"
+        : "light";
+    </script>
+    <style>
+      .theme-toggle .icon-sun {
+        display: none;
+      }
+
+      html[data-theme="dark"] .theme-toggle .icon-moon {
+        display: none;
+      }
+
+      html[data-theme="dark"] .theme-toggle .icon-sun {
+        display: block;
+      }
+    </style>
   </head>
   <body>
-    <div class="hero bg-base-200 min-h-screen print:hidden">
+    <div class="hero bg-base-200 min-h-screen print:hidden relative">
+      <button
+        id="theme-toggle"
+        type="button"
+        class="theme-toggle btn btn-ghost btn-circle btn-sm absolute top-4 right-4 z-10"
+        aria-label="Switch to dark theme"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon-moon size-5"
+          aria-hidden="true"
+        >
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          class="icon-sun size-5"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2" />
+          <path d="M12 20v2" />
+          <path d="m4.93 4.93 1.41 1.41" />
+          <path d="m17.66 17.66 1.41 1.41" />
+          <path d="M2 12h2" />
+          <path d="M20 12h2" />
+          <path d="m6.34 17.66-1.41 1.41" />
+          <path d="m19.07 4.93-1.41 1.41" />
+        </svg>
+      </button>
       <div class="hero-content flex-col lg:flex-row">
         <Image
           alt="Master"
@@ -231,6 +292,29 @@ import {
       const downloadButton = document.querySelector("#cv-download");
       downloadButton?.addEventListener("click", () => {
         window.print();
+      });
+
+      const themeToggle = document.querySelector("#theme-toggle");
+      const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+      let manualTheme: string | null = null;
+      function applyTheme(theme: string) {
+        document.documentElement.dataset.theme = theme;
+        themeToggle?.setAttribute(
+          "aria-label",
+          theme === "light" ? "Switch to dark theme" : "Switch to light theme",
+        );
+      }
+      function systemTheme() {
+        return colorScheme.matches ? "dark" : "light";
+      }
+      applyTheme(systemTheme());
+      colorScheme.addEventListener("change", () => {
+        if (!manualTheme) applyTheme(systemTheme());
+      });
+      themeToggle?.addEventListener("click", () => {
+        manualTheme =
+          document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        applyTheme(manualTheme);
       });
     </script>
   </body>
