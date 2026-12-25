@@ -8,7 +8,10 @@ Allows visitors to use the system light or dark theme by default while offering 
 
 ### Requirement: System theme default
 
-The page SHALL use the visitor's system light or dark theme preference until a manual theme choice is made.
+The page SHALL use the visitor's system light or dark theme preference until a
+manual theme choice is made. The default checked state of the theme-controller
+radio group SHALL be derived from the system preference so the page renders
+the system theme without a separate theme-setting script.
 
 #### Scenario: System preference applied
 
@@ -22,7 +25,10 @@ The page SHALL use the visitor's system light or dark theme preference until a m
 
 ### Requirement: Session-only manual override
 
-Activating the theme toggle SHALL switch between light and dark themes for the current page session without persisting the choice.
+Activating the theme toggle SHALL switch between light and dark themes for the
+current page session without persisting the choice. The toggle SHALL be a
+daisyUI theme-controller radio group with `light` and `dark` values; selecting
+a radio SHALL apply its theme through daisyUI's theme-controller mechanism.
 
 #### Scenario: Manual override selected
 
@@ -41,7 +47,11 @@ Activating the theme toggle SHALL switch between light and dark themes for the c
 
 ### Requirement: Theme toggle presentation
 
-The hero SHALL include a subtle icon-only theme toggle with sun and moon icons at its top-right corner.
+The hero SHALL include a subtle icon-only theme toggle with sun and moon icons
+at its top-right corner, implemented as a daisyUI `swap` component whose
+`swap-on`/`swap-off` faces show the opposite theme's icon. The toggle SHALL
+retain the `btn btn-ghost btn-circle btn-sm` styling at the same
+top-right position.
 
 #### Scenario: Toggle displayed
 
@@ -50,7 +60,8 @@ The hero SHALL include a subtle icon-only theme toggle with sun and moon icons a
 
 ### Requirement: Theme toggle accessibility
 
-The theme toggle SHALL expose an accessible name that identifies the theme action to keyboard and assistive-technology users.
+The theme toggle SHALL expose an accessible name that identifies the theme
+action to keyboard and assistive-technology users.
 
 #### Scenario: Toggle focused
 
