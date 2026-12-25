@@ -1,0 +1,32 @@
+---
+import type { ResumeEducationEntry } from "../data/cv";
+
+interface Props {
+  entry: ResumeEducationEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="card bg-base-100 shadow mb-4">
+  <div class="card-body gap-1">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+      <h3 class="card-title text-base">
+        <a
+          href={entry.institution.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link link-primary"
+        >
+          {entry.institution.text}
+        </a>
+      </h3>
+      <span class="text-sm opacity-70">{entry.date}</span>
+    </div>
+    <ul class="text-sm list-disc list-inside">
+      {entry.lines.map((line) => (
+        <li>{line}</li>
+      ))}
+    </ul>
+  </div>
+</article>

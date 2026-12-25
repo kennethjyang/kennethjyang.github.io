@@ -1,0 +1,32 @@
+---
+import type { ResumeWorkEntry } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  entry: ResumeWorkEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<article class="card bg-base-100 shadow mb-4">
+  <div class="card-body gap-2">
+    <div class="flex flex-wrap items-baseline justify-between gap-x-4">
+      <h3 class="card-title text-base">{entry.title}</h3>
+      <span class="text-sm opacity-70">
+        {entry.start} — {entry.end}
+      </span>
+    </div>
+    <p class="text-sm italic opacity-80">{entry.adviser}</p>
+    <ul class="list-disc list-inside text-sm space-y-1">
+      {entry.bullets.map((bullet) => (
+        <li>
+          <InlineSegments segments={bullet.segments} />{" "}
+          {bullet.tags.map((tag) => (
+            <span class="badge badge-sm badge-outline ml-1">{tag}</span>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </div>
+</article>

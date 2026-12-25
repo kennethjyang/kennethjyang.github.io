@@ -1,0 +1,24 @@
+---
+import type { TextSegment } from "../data/cv";
+
+interface Props {
+  segments: TextSegment[];
+}
+
+const { segments } = Astro.props;
+---
+
+{segments.map((segment) =>
+  typeof segment === "string" ? (
+    segment
+  ) : (
+    <a
+      href={segment.href}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="link link-primary"
+    >
+      {segment.text}
+    </a>
+  ),
+)}

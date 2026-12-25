@@ -1,0 +1,17 @@
+---
+import type { FellowshipAwardRow } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  row: FellowshipAwardRow;
+}
+
+const { row } = Astro.props;
+---
+
+<li class="flex flex-wrap justify-between gap-x-4 py-1 border-b border-base-200 last:border-b-0">
+  <span class="text-sm whitespace-nowrap opacity-70">{row.date}</span>
+  <span class="text-sm">
+    <InlineSegments segments={row.text} />
+  </span>
+</li>

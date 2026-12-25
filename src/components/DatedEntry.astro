@@ -1,0 +1,24 @@
+---
+import type { DatedEntry } from "../data/cv";
+import InlineSegments from "./InlineSegments.astro";
+
+interface Props {
+  entry: DatedEntry;
+}
+
+const { entry } = Astro.props;
+---
+
+<li class="flex flex-wrap justify-between gap-x-4 py-1 border-b border-base-200 last:border-b-0">
+  <div class="min-w-0">
+    <p class="font-semibold">
+      <InlineSegments segments={entry.title} />
+    </p>
+    {entry.sub && (
+      <p class="text-sm opacity-80">
+        <InlineSegments segments={entry.sub} />
+      </p>
+    )}
+  </div>
+  <span class="text-sm whitespace-nowrap opacity-70">{entry.date}</span>
+</li>
