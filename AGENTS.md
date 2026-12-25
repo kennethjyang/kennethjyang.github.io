@@ -94,6 +94,11 @@ Consult these guides before working on related tasks:
 - [Adding styles or using Tailwind](https://docs.astro.build/en/guides/styling/)
 - [Supporting multiple languages](https://docs.astro.build/en/guides/internationalization/)
 
+### 2.2 Styling
+
+- **Tailwind CSS 4** (`tailwindcss`, `@tailwindcss/vite`) — utility-first styling via `src/styles/global.css`.
+- **daisyUI 5** — component classes (`btn`, `hero`, etc.) layered on Tailwind, enabled with `@plugin "daisyui"` in `src/styles/global.css`.
+
 ---
 
 ## 3. Astro / TypeScript Conventions
@@ -129,6 +134,14 @@ Consult these guides before working on related tasks:
 
 - **None.** Unit/integration tests are not used on this portfolio site.
 - Verification is `pnpm check` + `pnpm build` + `pnpm preview` smoke test (see §8).
+
+### 3.6 Code Comments
+
+- **Default to no comments.** Write self-documenting code using clear naming and small, focused functions. If logic feels unclear, refactor it instead of adding an explanatory comment.
+- **Never explain _what_ the code does.** Do not summarize loops, assignments, function calls, or step-by-step control flow, and do not add section banners or narrative docstrings for obvious signatures.
+- **Only explain _why_ (non-obvious constraints).** A comment is allowed only to capture external constraints, invariants, subtle race conditions, bug workarounds, or business rules that cannot be inferred from the code or types alone.
+- **Keep comments literal and concise.** Use plain technical terms (no metaphors, filler, or conversational phrasing).
+- **Update or delete stale comments.** Whenever you modify code, remove or update adjacent comments that no longer match the implementation. Never leave orphaned TODOs or historical notes about what used to be there.
 
 ---
 

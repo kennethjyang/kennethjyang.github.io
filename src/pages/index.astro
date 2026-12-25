@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+import master from "../assets/master.avif";
 import "../styles/global.css";
 ---
 
@@ -14,10 +16,10 @@ import "../styles/global.css";
   <body>
     <div class="hero bg-base-200 min-h-screen">
       <div class="hero-content flex-col lg:flex-row">
-        <img
+        <Image
           alt="Master"
-          src="https://img.daisyui.com/images/stock/photo-1635805737707-575885ab0820.webp"
-          class="max-w-sm rounded-lg shadow-2xl"
+          src={master}
+          class="max-w-xs lg:max-w-sm h-auto rounded-lg shadow-2xl"
         />
         <div>
           <h1 class="text-5xl font-bold">Kenneth J. Yang</h1>
