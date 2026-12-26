@@ -8,27 +8,32 @@ Allows visitors to use the system light or dark theme by default while offering 
 
 ### Requirement: System theme default
 
-The page SHALL use the visitor's system light or dark theme preference until a
-manual theme choice is made. The default checked state of the theme-controller
-radio group SHALL be derived from the system preference so the page renders
-the system theme without a separate theme-setting script.
+The page SHALL use the visitor's system light or dark theme preference on
+initial load, until a manual theme choice is made. An inline script SHALL set
+the theme-controller checkbox's initial `checked` state from
+`prefers-color-scheme` at load; the checkbox state is the sole source of
+truth after load, and system preference changes while the page is open SHALL
+not update the theme until reload.
 
 #### Scenario: System preference applied
 
 - **WHEN** the page loads without a manual theme choice
-- **THEN** the page uses the current system light or dark theme
+- **THEN** the page uses the current system light or dark theme, and the
+  toggle's checked state and icon reflect it
 
-#### Scenario: System preference changes
+#### Scenario: System preference changes after load
 
-- **WHEN** the system theme changes while no manual choice is active
-- **THEN** the page updates to the new system theme
+- **WHEN** the system theme changes while the page is open
+- **THEN** the theme remains as set by the checkbox until the page reloads
 
 ### Requirement: Session-only manual override
 
 Activating the theme toggle SHALL switch between light and dark themes for the
 current page session without persisting the choice. The toggle SHALL be a
-daisyUI theme-controller radio group with `light` and `dark` values; selecting
-a radio SHALL apply its theme through daisyUI's theme-controller mechanism.
+single daisyUI theme-controller checkbox with `value="dark"` inside a
+`swap swap-rotate` label; checking it SHALL apply the `dark` theme through
+daisyUI's theme-controller mechanism, and unchecking it SHALL return to the
+`light` default.
 
 #### Scenario: Manual override selected
 
@@ -47,16 +52,17 @@ a radio SHALL apply its theme through daisyUI's theme-controller mechanism.
 
 ### Requirement: Theme toggle presentation
 
-The hero SHALL include a subtle icon-only theme toggle with sun and moon icons
-at its top-right corner, implemented as a daisyUI `swap` component whose
-`swap-on`/`swap-off` faces show the opposite theme's icon. The toggle SHALL
-retain the `btn btn-ghost btn-circle btn-sm` styling at the same
-top-right position.
+The hero SHALL include an icon-only theme toggle with sun and moon icons at
+its top-right corner, implemented as a daisyUI `swap swap-rotate` label whose
+`swap-off` face shows the sun and `swap-on` face shows the moon, each icon
+using the filled `h-10 w-10 fill-current` sizing from the daisyUI theme
+controller example. The toggle SHALL be positioned absolutely at the top-right
+of the hero, above the hero content.
 
 #### Scenario: Toggle displayed
 
 - **WHEN** the page renders
-- **THEN** the subtle sun-and-moon toggle is visible at the top-right corner of the hero
+- **THEN** the sun-and-moon toggle is visible at the top-right corner of the hero
 
 ### Requirement: Theme toggle accessibility
 
