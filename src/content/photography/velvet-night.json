@@ -1,0 +1,47 @@
+{
+  "name": "Velvet Night",
+  "eventDate": "2024-08-15",
+  "tags": ["Event"],
+  "thumbnail": { "collection": 0, "media": 0, "focus": { "x": 50, "y": 35 } },
+  "collections": [
+    {
+      "name": "Main Set",
+      "description": "Placeholder event photos for testing the catalog.",
+      "purchaseLink": "https://example.com/velvet-night/purchase",
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://picsum.photos/seed/velvet-night-1/1600/1067",
+          "width": 1600,
+          "height": 1067,
+          "filename": "velvet-night-1.jpg",
+          "capturedAt": "2024-08-15T21:30:00Z",
+          "cameraBody": "Canon EOS R5",
+          "lens": "RF 85mm f/1.2L",
+          "focalLengthMm": 85,
+          "iso": 1600,
+          "aperture": 1.4,
+          "shutter": "1/250"
+        },
+        {
+          "kind": "photo",
+          "url": "https://picsum.photos/seed/velvet-night-2/1600/1067",
+          "width": 1600,
+          "height": 1067
+        }
+      ]
+    },
+    {
+      "name": "Highlights",
+      "description": "Placeholder highlight reel stills.",
+      "media": [
+        {
+          "kind": "video",
+          "url": "https://example.com/velvet-night/highlights.mp4",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    }
+  ]
+}

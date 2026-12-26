@@ -1,0 +1,35 @@
+{
+  "name": "Live at the Harbor",
+  "eventDate": "2025-09-12",
+  "tags": ["Music"],
+  "thumbnail": { "collection": 0, "media": 0, "focus": { "x": 60, "y": 45 } },
+  "collections": [
+    {
+      "name": "Concert Set",
+      "description": "Placeholder music performance photos for testing the catalog.",
+      "purchaseLink": "https://example.com/live-at-the-harbor/purchase",
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://picsum.photos/seed/harbor-1/1600/1067",
+          "width": 1600,
+          "height": 1067,
+          "filename": "harbor-1.jpg",
+          "capturedAt": "2025-09-12T20:15:00Z",
+          "cameraBody": "Nikon Z8",
+          "lens": "NIKKOR Z 70-200mm f/2.8",
+          "focalLengthMm": 135,
+          "iso": 3200,
+          "aperture": 2.8,
+          "shutter": "1/320"
+        },
+        {
+          "kind": "video",
+          "url": "https://example.com/live-at-the-harbor/performance.mp4",
+          "width": 1920,
+          "height": 1080
+        }
+      ]
+    }
+  ]
+}

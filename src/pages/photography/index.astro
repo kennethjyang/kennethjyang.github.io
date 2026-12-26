@@ -2,6 +2,12 @@
 import { Image } from "astro:assets";
 import master from "../../assets/master.avif";
 import "../../styles/global.css";
+import PhotoshootCard from "../../components/PhotoshootCard.astro";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
+import { getPhotoshoots } from "../../lib/photoshoots";
+
+const photoshoots = await getPhotoshoots();
+const categories = ["Fashion", "Music", "Event"];
 ---
 
 <html lang="en">
@@ -45,18 +51,17 @@ import "../../styles/global.css";
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
-            <li>
-              <button>Fashion</button>
-            </li>
-            <li>
-              <button>Music</button>
-            </li>
-            <li>
-              <button>Events</button>
-            </li>
+            {categories.map((category) => (
+              <li>
+                <button type="button" data-category={category.toLowerCase()}>
+                  {category}
+                </button>
+              </li>
+            ))}
           </ul>
         </div>
-        <div class="navbar-end hidden lg:flex">
+        <div class="navbar-end hidden lg:flex items-center gap-2">
+          <ThemeSwitcher />
           <input
             type="text"
             placeholder="Search"
@@ -67,14 +72,15 @@ import "../../styles/global.css";
 
       <div class="collapse-content lg:hidden z-1">
         <ul class="menu">
+          {categories.map((category) => (
+            <li>
+              <button type="button" data-category={category.toLowerCase()}>
+                {category}
+              </button>
+            </li>
+          ))}
           <li>
-            <button>Fashion</button>
-          </li>
-          <li>
-            <button>Music</button>
-          </li>
-          <li>
-            <button>Events</button>
+            <ThemeSwitcher />
           </li>
           <li>
             <input
@@ -103,5 +109,65 @@ import "../../styles/global.css";
         </div>
       </div>
     </div>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-8">
+      <div
+        id="photoshoot-grid"
+        class="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {photoshoots.map((entry) => (
+          <PhotoshootCard entry={entry} />
+        ))}
+      </div>
+    </main>
+
+    <script>
+      const cards = document.querySelectorAll<HTMLElement>(
+        "#photoshoot-grid > a[data-tags]",
+      );
+      const buttons =
+        document.querySelectorAll<HTMLButtonElement>("[data-category]");
+
+      function applyFilter(category: string | null) {
+        cards.forEach((card) => {
+          const tags = card.dataset.tags?.split(" ") ?? [];
+          const visible = category === null || tags.includes(category);
+          card.classList.toggle("hidden", !visible);
+          card
+            .querySelectorAll<HTMLElement>("[data-category-badge]")
+            .forEach((badge) => {
+              const isMatch =
+                category !== null && badge.dataset.categoryBadge === category;
+              badge.classList.toggle("badge-primary", isMatch);
+              badge.classList.toggle("badge-outline", !isMatch);
+            });
+        });
+        buttons.forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.dataset.category === category,
+          );
+        });
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const category = button.dataset.category ?? null;
+          const active = button.classList.contains("active");
+          applyFilter(active ? null : category);
+        });
+      });
+
+      applyFilter(null);
+    </script>
+    <script is:inline>
+      document
+        .querySelectorAll("input.theme-controller")
+        .forEach((controller) => {
+          controller.checked = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+        });
+    </script>
   </body>
 </html>

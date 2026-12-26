@@ -1,0 +1,53 @@
+---
+import type { Photoshoot } from "../lib/photoshoots";
+import { photoshootSlug, thumbnailMedia } from "../lib/photoshoots";
+
+interface Props {
+  entry: Photoshoot;
+}
+
+const { entry } = Astro.props;
+const thumbnail = thumbnailMedia(entry);
+---
+
+<a
+  href={`/photography/${photoshootSlug(entry)}/`}
+  class="card bg-base-100 shadow-sm"
+  data-tags={entry.data.tags.join(" ").toLowerCase()}
+>
+  <figure class="aspect-video overflow-hidden">
+    {thumbnail ? (
+      <img
+        src={thumbnail.url}
+        alt={entry.data.name}
+        width={thumbnail.width}
+        height={thumbnail.height}
+        class="h-full w-full object-cover"
+        style={`object-position: ${entry.data.thumbnail.focus.x}% ${entry.data.thumbnail.focus.y}%`}
+      />
+    ) : (
+      <div class="flex h-full w-full items-center justify-center bg-base-200">
+        <span class="text-base-content/50">No thumbnail</span>
+      </div>
+    )}
+  </figure>
+  <div class="card-body">
+    <div class="flex flex-wrap gap-1">
+      {entry.data.tags.map((tag) => (
+        <span
+          class="badge badge-outline"
+          data-category-badge={tag.toLowerCase()}
+        >
+          {tag}
+        </span>
+      ))}
+    </div>
+    <h2 class="card-title">{entry.data.name}</h2>
+    <p class="text-base-content/70">{entry.data.eventDate}</p>
+    <div class="card-actions justify-end">
+      <span class="btn btn-sm btn-primary pointer-events-none">
+        View gallery
+      </span>
+    </div>
+  </div>
+</a>
