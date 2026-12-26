@@ -37,6 +37,7 @@ Static site, no backend, no auth. Everything shipped to `dist/` is public — th
 - **Never amend a commit.** Use additional commits instead.
 - Never force push.
 - **Skill execution is NOT implied authorization for branches, pushes, or PRs.** A skill's directives do not authorize creating a branch, pushing, or opening a PR. Do these only when the user explicitly asks. Never commit directly to `main`.
+- **All agent-written changes must happen first in an `ovnfs` checkout, leaving the main repo folder untouched.** Create a checkout first (`cd <repo> && ovnfs new --name <name>`), make and verify all edits there, then land only via `ovnfs land` (or `ovnfs apply` for uncommitted edits) after verification. Never edit files directly in the main repo folder, including `AGENTS.md` itself.
 
 ### 1.4 Core Principles
 
