@@ -1,0 +1,88 @@
+---
+import "../../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Kenneth J. Yang Photography</title>
+  </head>
+  <body>
+    <div class="max-lg:collapse bg-base-200 lg:mb-48 shadow-sm w-full rounded-md">
+      <input id="navbar-1-toggle" class="peer hidden" type="checkbox" />
+      <label
+        for="navbar-1-toggle"
+        class="fixed inset-0 hidden max-lg:peer-checked:block"
+      ></label>
+      <div class="collapse-title navbar">
+        <div class="navbar-start">
+          <label for="navbar-1-toggle" class="btn btn-ghost lg:hidden">
+            <svg
+              aria-label="Menu"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </label>
+          <a href="/photography/" class="btn btn-ghost text-xl">
+            Kenneth J. Yang Photography
+          </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li>
+              <button>Fashion</button>
+            </li>
+            <li>
+              <button>Music</button>
+            </li>
+            <li>
+              <button>Events</button>
+            </li>
+          </ul>
+        </div>
+        <div class="navbar-end hidden lg:flex">
+          <input
+            type="text"
+            placeholder="Search"
+            class="input w-64 lg:w-auto"
+          />
+        </div>
+      </div>
+
+      <div class="collapse-content lg:hidden z-1">
+        <ul class="menu">
+          <li>
+            <button>Fashion</button>
+          </li>
+          <li>
+            <button>Music</button>
+          </li>
+          <li>
+            <button>Events</button>
+          </li>
+          <li>
+            <input
+              type="text"
+              placeholder="Search"
+              class="input w-64 lg:w-auto"
+            />
+          </li>
+        </ul>
+      </div>
+    </div>
+  </body>
+</html>
