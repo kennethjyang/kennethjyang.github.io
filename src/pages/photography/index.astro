@@ -51,6 +51,11 @@ const categories = ["Fashion", "Music", "Event"];
         </div>
         <div class="navbar-center hidden lg:flex">
           <ul class="menu menu-horizontal px-1">
+            <li data-all-option class="hidden">
+              <button type="button" data-category="all">
+                All
+              </button>
+            </li>
             {categories.map((category) => (
               <li>
                 <button type="button" data-category={category.toLowerCase()}>
@@ -72,6 +77,11 @@ const categories = ["Fashion", "Music", "Event"];
 
       <div class="collapse-content lg:hidden z-1">
         <ul class="menu">
+          <li data-all-option class="hidden">
+            <button type="button" data-category="all">
+              All
+            </button>
+          </li>
           {categories.map((category) => (
             <li>
               <button type="button" data-category={category.toLowerCase()}>
@@ -123,10 +133,12 @@ const categories = ["Fashion", "Music", "Event"];
 
     <script>
       const cards = document.querySelectorAll<HTMLElement>(
-        "#photoshoot-grid > a[data-tags]",
+        "#photoshoot-grid article[data-tags]",
       );
       const buttons =
         document.querySelectorAll<HTMLButtonElement>("[data-category]");
+      const allOptions =
+        document.querySelectorAll<HTMLElement>("[data-all-option]");
 
       function applyFilter(category: string | null) {
         cards.forEach((card) => {
@@ -148,10 +160,17 @@ const categories = ["Fashion", "Music", "Event"];
             button.dataset.category === category,
           );
         });
+        allOptions.forEach((option) =>
+          option.classList.toggle("hidden", category === null),
+        );
       }
 
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
+          if (button.dataset.category === "all") {
+            applyFilter(null);
+            return;
+          }
           const category = button.dataset.category ?? null;
           const active = button.classList.contains("active");
           applyFilter(active ? null : category);
