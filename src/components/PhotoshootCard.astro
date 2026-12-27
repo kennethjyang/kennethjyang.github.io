@@ -1,0 +1,51 @@
+---
+import type { Photoshoot } from "../lib/photoshoots";
+import { photoshootSlug, thumbnailMedia } from "../lib/photoshoots";
+
+interface Props {
+  entry: Photoshoot;
+}
+
+const { entry } = Astro.props;
+const thumbnail = thumbnailMedia(entry);
+---
+
+<article
+  class="card flex flex-col bg-base-100 shadow-sm"
+  data-tags={entry.data.tags.join(" ").toLowerCase()}
+>
+  <a href={`/photography/${photoshootSlug(entry)}/`} class="flex flex-col">
+    <figure class="aspect-video overflow-hidden">
+      {thumbnail ? (
+        <img
+          src={thumbnail.url}
+          alt={entry.data.name}
+          width={thumbnail.width}
+          height={thumbnail.height}
+          class="h-full w-full object-cover"
+          style={`object-position: ${entry.data.thumbnail.focus.x}% ${entry.data.thumbnail.focus.y}%`}
+        />
+      ) : (
+        <div class="flex h-full w-full items-center justify-center bg-base-200">
+          <span class="text-base-content/50">No thumbnail</span>
+        </div>
+      )}
+    </figure>
+    <div class="card-body">
+      <h2 class="card-title">{entry.data.name}</h2>
+      <p class="text-base-content/70">{entry.data.eventDate}</p>
+    </div>
+  </a>
+  <div class="mt-auto flex flex-wrap gap-1 px-4 pb-4">
+    {entry.data.tags.map((tag) => (
+      <button
+        type="button"
+        class="badge badge-outline cursor-pointer"
+        data-category-badge={tag.toLowerCase()}
+        data-category={tag.toLowerCase()}
+      >
+        {tag}
+      </button>
+    ))}
+  </div>
+</article>

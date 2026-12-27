@@ -1,0 +1,192 @@
+---
+import { Image } from "astro:assets";
+import master from "../../assets/master.avif";
+import "../../styles/global.css";
+import PhotoshootCard from "../../components/PhotoshootCard.astro";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
+import { getPhotoshoots } from "../../lib/photoshoots";
+
+const photoshoots = await getPhotoshoots();
+const categories = ["Fashion", "Music", "Event"];
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Kenneth J. Yang Photography</title>
+  </head>
+  <body>
+    <div class="max-lg:collapse bg-base-200 shadow-sm w-full rounded-md">
+      <input id="navbar-1-toggle" class="peer hidden" type="checkbox" />
+      <label
+        for="navbar-1-toggle"
+        class="fixed inset-0 hidden max-lg:peer-checked:block"
+      ></label>
+      <div class="collapse-title navbar">
+        <div class="navbar-start">
+          <label for="navbar-1-toggle" class="btn btn-ghost lg:hidden">
+            <svg
+              aria-label="Menu"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </label>
+          <a href="/photography/" class="btn btn-ghost text-xl">
+            Kenneth J. Yang Photography
+          </a>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1">
+            <li data-all-option class="hidden">
+              <button type="button" data-category="all">
+                All
+              </button>
+            </li>
+            {categories.map((category) => (
+              <li>
+                <button type="button" data-category={category.toLowerCase()}>
+                  {category}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="navbar-end hidden lg:flex items-center gap-2">
+          <ThemeSwitcher />
+          <input
+            type="text"
+            placeholder="Search"
+            class="input w-64 lg:w-auto"
+          />
+        </div>
+      </div>
+
+      <div class="collapse-content lg:hidden z-1">
+        <ul class="menu">
+          <li data-all-option class="hidden">
+            <button type="button" data-category="all">
+              All
+            </button>
+          </li>
+          {categories.map((category) => (
+            <li>
+              <button type="button" data-category={category.toLowerCase()}>
+                {category}
+              </button>
+            </li>
+          ))}
+          <li>
+            <ThemeSwitcher />
+          </li>
+          <li>
+            <input
+              type="text"
+              placeholder="Search"
+              class="input w-64 lg:w-auto"
+            />
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="hero bg-base-200 py-8 lg:py-12">
+      <div class="hero-content flex-col gap-6 lg:flex-row lg:gap-10">
+        <Image
+          alt="Kenneth J. Yang"
+          src={master}
+          class="max-w-48 lg:max-w-xs h-auto rounded-lg shadow-2xl"
+        />
+        <div>
+          <h1 class="text-4xl font-bold lg:text-5xl">
+            Seattle-based Portrait and Events Photography
+          </h1>
+          <p class="py-4">$100 / hour base rate.</p>
+          <button class="btn btn-primary">Book Now</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="mx-auto w-full max-w-7xl px-4 py-8">
+      <div
+        id="photoshoot-grid"
+        class="grid w-full gap-6 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        {photoshoots.map((entry) => (
+          <PhotoshootCard entry={entry} />
+        ))}
+      </div>
+    </main>
+
+    <script>
+      const cards = document.querySelectorAll<HTMLElement>(
+        "#photoshoot-grid article[data-tags]",
+      );
+      const buttons =
+        document.querySelectorAll<HTMLButtonElement>("[data-category]");
+      const allOptions =
+        document.querySelectorAll<HTMLElement>("[data-all-option]");
+
+      function applyFilter(category: string | null) {
+        cards.forEach((card) => {
+          const tags = card.dataset.tags?.split(" ") ?? [];
+          const visible = category === null || tags.includes(category);
+          card.classList.toggle("hidden", !visible);
+          card
+            .querySelectorAll<HTMLElement>("[data-category-badge]")
+            .forEach((badge) => {
+              const isMatch =
+                category !== null && badge.dataset.categoryBadge === category;
+              badge.classList.toggle("badge-primary", isMatch);
+              badge.classList.toggle("badge-outline", !isMatch);
+            });
+        });
+        buttons.forEach((button) => {
+          button.classList.toggle(
+            "active",
+            button.dataset.category === category,
+          );
+        });
+        allOptions.forEach((option) =>
+          option.classList.toggle("hidden", category === null),
+        );
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          if (button.dataset.category === "all") {
+            applyFilter(null);
+            return;
+          }
+          const category = button.dataset.category ?? null;
+          const active = button.classList.contains("active");
+          applyFilter(active ? null : category);
+        });
+      });
+
+      applyFilter(null);
+    </script>
+    <script is:inline>
+      document
+        .querySelectorAll("input.theme-controller")
+        .forEach((controller) => {
+          controller.checked = window.matchMedia(
+            "(prefers-color-scheme: dark)",
+          ).matches;
+        });
+    </script>
+  </body>
+</html>

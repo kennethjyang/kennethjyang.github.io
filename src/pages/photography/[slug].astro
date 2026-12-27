@@ -1,0 +1,80 @@
+---
+import { getCollection } from "astro:content";
+import "../../styles/global.css";
+import { photoshootSlug } from "../../lib/photoshoots";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("photography");
+  return entries.map((entry) => ({
+    params: { slug: photoshootSlug(entry) },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>{entry.data.name} — Kenneth J. Yang Photography</title>
+  </head>
+  <body>
+    <main class="mx-auto w-full max-w-7xl px-4 py-8">
+      <a href="/photography/" class="btn btn-ghost mb-6">
+        ← Back to photography
+      </a>
+      <h1 class="text-4xl font-bold">{entry.data.name}</h1>
+      <p class="py-2 text-base-content/70">{entry.data.eventDate}</p>
+      <div class="flex flex-wrap gap-1 pb-6">
+        {entry.data.tags.map((tag) => (
+          <span class="badge badge-outline">{tag}</span>
+        ))}
+      </div>
+
+      {entry.data.collections.map((collection) => (
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold">{collection.name}</h2>
+          <p class="py-2">{collection.description}</p>
+          {collection.purchaseLink && (
+            <a
+              href={collection.purchaseLink}
+              class="link link-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Purchase
+            </a>
+          )}
+          <div class="grid w-full gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-3">
+            {collection.media.map((item) =>
+              item.kind === "photo" ? (
+                <img
+                  src={item.url}
+                  alt={item.filename ?? entry.data.name}
+                  width={item.width}
+                  height={item.height}
+                  class="aspect-video w-full rounded-lg object-cover"
+                  loading="lazy"
+                />
+              ) : (
+                <video
+                  src={item.url}
+                  width={item.width}
+                  height={item.height}
+                  controls
+                  preload="metadata"
+                  class="aspect-video w-full rounded-lg"
+                />
+              ),
+            )}
+          </div>
+        </section>
+      ))}
+    </main>
+  </body>
+</html>

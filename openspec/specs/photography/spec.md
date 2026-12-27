@@ -1,0 +1,132 @@
+# photography Specification
+
+## Purpose
+
+Provides a build-time-validated photography catalog that generates photoshoot cards and static galleries from nested collections of photo and video media.
+
+## Requirements
+
+### Requirement: Photoshoot catalog data
+
+The catalog SHALL represent each photoshoot with a name, event date, string tags, collections, and a thumbnail reference.
+
+#### Scenario: Photoshoot with nested collections
+
+- **WHEN** a photoshoot contains multiple collections
+- **THEN** the catalog retains the photoshoot metadata and collection structure
+
+### Requirement: Collection contents
+
+Each collection SHALL contain a name, description, ordered media items, and an optional purchase link URL.
+
+#### Scenario: Collection with purchase link
+
+- **WHEN** a collection includes a purchase link
+- **THEN** the link is retained with the collection
+
+#### Scenario: Collection without purchase link
+
+- **WHEN** a collection omits a purchase link
+- **THEN** the collection remains valid without one
+
+### Requirement: Media item data
+
+Each media item SHALL identify whether it is a photo or video, provide an external HTTPS URL, and include pixel width and height. Optional EXIF-like metadata SHALL support filename, capture datetime, camera body, lens, focal length, ISO, aperture, and shutter.
+
+#### Scenario: Photo with metadata
+
+- **WHEN** a photo includes capture metadata
+- **THEN** the metadata is retained with the media URL and dimensions
+
+#### Scenario: Video without EXIF metadata
+
+- **WHEN** a video omits EXIF-like fields
+- **THEN** the media item remains valid with its kind, URL, and dimensions
+
+### Requirement: Card thumbnails
+
+Each photoshoot card SHALL use the media item identified by the thumbnail's collection and media indices and apply the focus target's x/y percentages as the thumbnail's CSS object position.
+
+#### Scenario: Thumbnail focus target
+
+- **WHEN** a photoshoot has a thumbnail focus target
+- **THEN** the card thumbnail uses the selected media item and positions the image at those percentages
+
+### Requirement: Photography card layout
+
+The photography page SHALL display photoshoot cards in a responsive grid that fills the available page width. Each card SHALL use the "card with badge" style, with each photoshoot tag rendered as a badge along the bottom edge of the card body, below the title and event date. The card SHALL NOT render a separate "View gallery" button; activating the card SHALL navigate to its gallery.
+
+#### Scenario: Grid card layout
+
+- **WHEN** the photography page renders photoshoot cards
+- **THEN** the cards fill the available page width in a grid, use tag badges along the bottom edge of the card body, and contain no "View gallery" button
+
+### Requirement: Gallery routes
+
+Each photoshoot SHALL generate a static gallery at a route derived from its slugified name and event date in YYYY-MM-DD format, with collections and media rendered in their stored order.
+
+#### Scenario: Gallery route and ordering
+
+- **WHEN** a photoshoot named "Velvet Night" has event date "2024-08-15"
+- **THEN** its gallery is generated at `/photography/velvet-night-2024-08-15/` and preserves collection/media order
+
+### Requirement: Build-time validation
+
+Catalog data SHALL be validated at build time, and invalid data MUST fail the build. The generated static site SHALL NOT perform runtime validation.
+
+#### Scenario: Invalid data fails build
+
+- **WHEN** data violates the catalog schema
+- **THEN** the build fails rather than silently accepting the data
+
+#### Scenario: Static site runtime
+
+- **WHEN** the generated site is served
+- **THEN** no runtime validation is performed
+
+### Requirement: Event category label
+
+The photography navigation SHALL label the event category as "Event".
+
+#### Scenario: Navbar category label
+
+- **WHEN** the photography navbar is rendered
+- **THEN** the event category is labeled "Event"
+
+### Requirement: Photography category filtering
+
+The photography navigation SHALL provide Fashion, Music, and Event category buttons. When a category button is activated, the photography page SHALL display only photoshoot cards whose tags include the corresponding category badge. The matching tag badge on each visible card SHALL use a filled badge style to indicate that it matched the active filter. Tag badges on cards SHALL be clickable and SHALL apply the same filter as the corresponding navbar category button without navigating to the gallery. While any filter is active, the photography navigation SHALL show an "All" option before the Fashion option, in both the full desktop view and the mobile menu view; activating "All" SHALL clear the filter and hide the "All" option.
+
+#### Scenario: Filter photography cards by category
+
+- **WHEN** a user selects the Fashion, Music, or Event category button
+- **THEN** only cards containing the corresponding tag badge remain visible and those badges are filled
+
+#### Scenario: Filter by activating a card badge
+
+- **WHEN** a user activates a tag badge on a card
+- **THEN** the page applies the same filter as the corresponding navbar category button and does not navigate to the gallery
+
+#### Scenario: Clear the filter with All
+
+- **WHEN** a filter is active and the user selects "All"
+- **THEN** all cards are displayed again and the "All" option is hidden
+
+#### Scenario: All option visibility
+
+- **WHEN** no filter is active
+- **THEN** no "All" option is shown in the photography navigation
+
+### Requirement: Photography theme switcher
+
+The photography navigation SHALL include the existing home-page theme switcher and retain its theme-toggle behavior. In the full desktop view, the switcher SHALL be placed in the navbar-end immediately before the search input. In the mobile menu view, it SHALL be placed between the event category and the search input.
+
+#### Scenario: Desktop theme switcher placement
+
+- **WHEN** the photography navigation is rendered in full desktop view
+- **THEN** the switcher appears in the navbar-end immediately before search
+
+#### Scenario: Mobile theme switcher placement
+
+- **WHEN** the photography navigation menu is rendered
+- **THEN** the switcher appears between the event category and search
