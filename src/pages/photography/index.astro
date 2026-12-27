@@ -140,6 +140,15 @@ const categories = ["Fashion", "Music", "Event"];
       const allOptions =
         document.querySelectorAll<HTMLElement>("[data-all-option]");
 
+      const validCategories = new Set(["fashion", "music", "event"]);
+
+      function categoryFromUrl(): string | null {
+        const value = new URLSearchParams(window.location.search).get(
+          "category",
+        );
+        return value !== null && validCategories.has(value) ? value : null;
+      }
+
       function applyFilter(category: string | null) {
         cards.forEach((card) => {
           const tags = card.dataset.tags?.split(" ") ?? [];
@@ -165,19 +174,36 @@ const categories = ["Fashion", "Music", "Event"];
         );
       }
 
+      function updateUrl(category: string | null) {
+        const url = new URL(window.location.href);
+        if (category === null) {
+          url.searchParams.delete("category");
+        } else {
+          url.searchParams.set("category", category);
+        }
+        history.pushState(null, "", url);
+      }
+
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
           if (button.dataset.category === "all") {
             applyFilter(null);
+            updateUrl(null);
             return;
           }
           const category = button.dataset.category ?? null;
           const active = button.classList.contains("active");
-          applyFilter(active ? null : category);
+          const next = active ? null : category;
+          applyFilter(next);
+          updateUrl(next);
         });
       });
 
-      applyFilter(null);
+      window.addEventListener("popstate", () => {
+        applyFilter(categoryFromUrl());
+      });
+
+      applyFilter(categoryFromUrl());
     </script>
     <script is:inline>
       document
