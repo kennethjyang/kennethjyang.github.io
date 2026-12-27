@@ -1,0 +1,178 @@
+{
+  "kind": "work",
+  "entries": [
+    {
+      "title": "Pre-doctorate Graphics Research Internship",
+      "start": "January 2026",
+      "end": "June 2026",
+      "group": [
+        {
+          "href": "https://team.inria.fr/graphdeco/",
+          "text": "INRIA GraphDeco Team"
+        }
+      ],
+      "location": "French Institute for Research in Computer Science and Automation, Sophia-Antipolis",
+      "adviser": "Advised by Dr. George Drettakis",
+      "description": [
+        "I research methods for accelerating 3D Gaussian Splatting's rasterizer through performance analysis of the rendering pipeline and development of novel clustering-based rasterization techniques. Concurrent with software research work at UW."
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "start": "September 2024",
+      "end": "June 2026",
+      "group": [
+        {
+          "href": "https://uwplse.org/",
+          "text": "Programming Languages and Software Engineering (PLSE)"
+        },
+        " group"
+      ],
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Advised by Professor Gilbert Bernstein",
+      "description": [
+        "I research methods for accelerating 3D Gaussian Splatting's rasterizer through performance analysis of the rendering pipeline and development of novel clustering-based rasterization techniques. Concurrent with INRIA internships."
+      ]
+    },
+    {
+      "title": "Teaching Assistant for Computer Graphics (CSE 457)",
+      "start": "March 2026",
+      "end": "June 2026",
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Assisting Professor Steve Seitz",
+      "description": [
+        "I served as the TA for the Spring undergraduate Computer Graphics course (CSE 457) where I assisted and guided students in learning the fundamentals of computer graphics techniques through in-person office hours and the course's online help forum."
+      ]
+    },
+    {
+      "title": "Teaching Assistant for AR/VR Capstone (CSE 481v)",
+      "start": "January 2026",
+      "end": "March 2026 (Current)",
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Assisting Professor Ira Kemelmacher-Shlizerman and John Akers",
+      "description": [
+        "I served as the TA for the 2026 AR/VR Capstone (CSE 481v) where I assisted and guided students in building functioning virtual reality and mixed reality applications from idea pitch to final product demo."
+      ]
+    },
+    {
+      "title": "Teaching Assistant for Software Design & Implementation (CSE 331)",
+      "start": "September 2025",
+      "end": "December 2025",
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Assisting Professor Kevin Zatloukal",
+      "description": [
+        "I served as the TA for the Fall 2025 offering of Software Design & Implementation (CSE 331) where I served as a full-class lecturer and a small section lecturer in addition to assistant students through office hours and help forums."
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "start": "June 2022",
+      "end": "November 2025",
+      "group": [
+        {
+          "href": "https://virtualbrainlab.org/",
+          "text": "Virtual Brain Lab"
+        },
+        " group, ",
+        {
+          "href": "https://www.steinmetzlab.net/",
+          "text": "Steinmetz Lab"
+        }
+      ],
+      "location": "Allen Institute for Neurodynamics and Department of Neurobiology, University of Washington",
+      "adviser": "Advised by Dr. Daniel Birman (Allen Institute) and Professor Nicholas Steinmetz (UW)",
+      "description": [
+        "I build open-source 3D interactive software tools that help scientists visualize and automate complex electrophysiology experiments."
+      ]
+    },
+    {
+      "title": "Teaching Assistant for AR/VR Capstone (CSE 481v)",
+      "start": "March 2025",
+      "end": "June 2025",
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Assisting Professor Ira Kemelmacher-Shlizerman and John Akers",
+      "description": [
+        "I served as the TA for the 2025 VR Capstone (CSE 481v) where I assisted and guided students in building functioning virtual reality and mixed reality applications from idea pitch to final product demo."
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "start": "March",
+      "end": "September 2024",
+      "group": [
+        {
+          "href": "https://uwplse.org/",
+          "text": "Programming Languages and Software Engineering (PLSE)"
+        },
+        " group"
+      ],
+      "location": "Paul G. Allen School of Computer Science & Engineering, University of Washington",
+      "adviser": "Advised by Professor Michael D. Ernst",
+      "description": [
+        "I evaluated code merging algorithms used by Git and reported these to the developers of these algorithms and in our publication (see Evaluation of Version Control Merge Tools)."
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "start": "July 2024",
+      "end": "November 2025",
+      "group": [
+        {
+          "href": "https://www.internationalbrainlab.com/",
+          "text": "International Brain Laboratory"
+        },
+        " (IBL)"
+      ],
+      "location": "Steinmetz Lab, University of Washington",
+      "description": [
+        "I support electrophysiology software tools developed by the Virtual Brain Lab group for the IBL. This includes the electrophysiology automation software used to support the U19 project."
+      ]
+    },
+    {
+      "title": "Volunteer Photographer",
+      "start": "May 2022",
+      "end": "Current",
+      "group": [
+        {
+          "href": "https://www.kesem.org/",
+          "text": "Camp Kesem"
+        }
+      ],
+      "location": "University of Washington - Seattle Chapter",
+      "description": [
+        "I provide professional photography services to Camp Kesem for their fundraising events and the annual summer camp. I also take the role of a general volunteer when not taking photos."
+      ]
+    },
+    {
+      "title": "Software Engineering Intern",
+      "start": "July",
+      "end": "September 2021",
+      "group": [
+        {
+          "href": "https://gaia-platform.github.io/gaia-platform-docs.io/",
+          "text": "Gaia Platform"
+        }
+      ],
+      "location": "Bellevue, Washington",
+      "description": [
+        "I developed web-based simulation environments allowing prospective customers to experience Gaia's features and libraries."
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "start": "June",
+      "end": "August 2019",
+      "group": ["Defense Advanced Research Projects Agency (DARPA)"],
+      "location": "Case Western Reserve University",
+      "adviser": "Advised by Professor Wyatt Newman",
+      "description": [
+        "I built VR and AR software in Phase 3 of the ",
+        {
+          "href": "https://www.darpa.mil/program/offensive-swarm-enabled-tactics",
+          "text": "OFFensive Swarm-Enabled Tactics (OFFSET)"
+        },
+        " project."
+      ]
+    }
+  ]
+}

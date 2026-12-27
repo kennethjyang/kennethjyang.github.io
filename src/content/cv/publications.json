@@ -1,0 +1,37 @@
+{
+  "kind": "publications",
+  "entries": [
+    {
+      "title": "Warp-Level Culling for Efficient Blending in 3D Gaussian Splatting",
+      "venue": "Proceedings of the ACM on Computer Graphics and Interactive Techniques",
+      "citation": [
+        "Kenneth Yang, George Drettakis, and Gilbert Bernstein. 2026. Warp-Level Culling for Efficient Blending in 3D Gaussian Splatting. Proc. ACM Comput. Graph. Interact. Tech. 9, 4, Article 54 (July 2026), 14 pages. ",
+        {
+          "href": "https://doi.org/10.1145/3820019",
+          "text": "https://doi.org/10.1145/3820019"
+        }
+      ]
+    },
+    {
+      "title": "Evaluation of Version Control Merge Tools",
+      "venue": "ASE 2024: Proceedings of the 39th Annual International Conference on Automated Software Engineering",
+      "citation": [
+        "Benedikt Schesch, Ryan Featherman, Kenneth J. Yang, Ben R. Roberts, and Michael D. Ernst. In ASE 2024: Proceedings of the 39th Annual International Conference on Automated Software Engineering, (Sacramento, CA, USA), Oct. 2024"
+      ],
+      "extra": [
+        "An appendix appeared as “Evaluation of Version Control Merge Tools (Appendix)” by Benedikt Schesch, Ryan Featherman, Kenneth J. Yang, Ben R. Roberts, and Michael D. Ernst. University of Washington Paul G. Allen School of Computer Science and Engineering technical report UW-CSE-24-09-01, (Seattle, WA, USA), Sep. 2024."
+      ]
+    },
+    {
+      "title": "Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment",
+      "venue": "eLife reviewed preprint (2023)",
+      "citation": [
+        "Birman Daniel, Yang Kenneth J., West Steven J., Karsh Bill, Browning Yoni, the International Brain Laboratory, Siegle Joshua H., Steinmetz Nicholas A. (2023) Pinpoint: trajectory planning for multi-probe electrophysiology and injections in an interactive web-based 3D environment eLife 12:RP91662 ",
+        {
+          "href": "https://doi.org/10.7554/eLife.91662.1",
+          "text": "https://doi.org/10.7554/eLife.91662.1"
+        }
+      ]
+    }
+  ]
+}

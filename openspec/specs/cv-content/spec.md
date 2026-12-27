@@ -2,18 +2,23 @@
 
 ## Purpose
 
-Provides one typed content source for the full CV and condensed resume so the portfolio can offer both representations without maintaining duplicate documents.
+Provides independent typed content sources for the full CV and condensed resume, permitting duplicated text while preserving each representation's section-specific content.
 
 ## Requirements
 
-### Requirement: Unified CV content
+### Requirement: Independent CV collections
 
-The system SHALL render the full CV and condensed resume from one typed content source. Resume-specific selections, condensed text, bullets, and technology tags SHALL be explicit parts of that source rather than inferred from unrelated documents.
+The system SHALL render the full CV and condensed resume from independent content sources for each representation. Resume-specific selections, condensed text, bullets, and technology tags SHALL be explicit in the resume content source. Duplicated content across sources SHALL be permitted.
 
-#### Scenario: Content update
+#### Scenario: CV content update
 
-- **WHEN** shared CV content is updated
-- **THEN** the full CV and any resume content derived from that entry reflect the update
+- **WHEN** a full CV section entry is updated
+- **THEN** the full CV reflects the update without changing condensed resume content
+
+#### Scenario: Resume content update
+
+- **WHEN** a condensed resume section entry is updated
+- **THEN** only the condensed resume reflects the update without changing full CV content
 
 ### Requirement: Additive CV placement
 

@@ -1,0 +1,49 @@
+{
+  "kind": "achievements",
+  "entries": [
+    {
+      "segments": [
+        {
+          "href": "https://devpost.com/software/survivex",
+          "text": "SurviveX"
+        },
+        ": 1st place Edge AI track at ",
+        {
+          "href": "https://treehacks-2025.devpost.com/",
+          "text": "Stanford TreeHacks 2025"
+        },
+        "."
+      ],
+      "tags": ["Swift", "iOS", "visionOS", "Llama 3.2"]
+    },
+    {
+      "segments": [
+        {
+          "href": "https://www.hackster.io/Microbob",
+          "text": "Hardware/software hackathon portfolio"
+        },
+        " (6 hackathon awards, including AMD, Intel, and Arduino)."
+      ],
+      "tags": ["Arduino"]
+    },
+    {
+      "segments": ["2023 — 2025 UW Swim Club captain."],
+      "tags": []
+    },
+    {
+      "segments": [
+        {
+          "href": "https://kennethjyang.pixieset.com/",
+          "text": "Professional photography"
+        },
+        " & ",
+        {
+          "href": "https://www.instagram.com/kennethy58/",
+          "text": "creative work"
+        },
+        "."
+      ],
+      "tags": ["Blender", "Adobe Creative Cloud", "Photography"]
+    }
+  ]
+}
