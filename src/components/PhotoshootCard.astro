@@ -15,7 +15,7 @@ const thumbnail = thumbnailMedia(entry);
 ---
 
 <article
-  class="card flex flex-col bg-base-100 shadow-sm"
+  class="card flex flex-col overflow-hidden bg-base-100 shadow-sm"
   data-tags={entry.data.tags.join(" ").toLowerCase()}
 >
   <a href={`/photography/${photoshootSlug(entry)}/`} class="flex flex-col">
