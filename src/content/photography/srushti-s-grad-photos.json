@@ -4,10 +4,10 @@
   "tags": ["Portrait"],
   "thumbnail": {
     "collection": 0,
-    "media": 0,
+    "media": 17,
     "focus": {
       "x": 50,
-      "y": 50
+      "y": 70
     }
   },
   "collections": [

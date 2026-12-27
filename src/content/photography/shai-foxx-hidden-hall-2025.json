@@ -3,11 +3,11 @@
   "eventDate": "2025-07-27",
   "tags": ["Music"],
   "thumbnail": {
-    "collection": 0,
-    "media": 0,
+    "collection": 5,
+    "media": 83,
     "focus": {
       "x": 50,
-      "y": 50
+      "y": 10
     }
   },
   "collections": [
