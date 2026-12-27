@@ -1,0 +1,91 @@
+{
+  "kind": "conferences",
+  "entries": [
+    {
+      "title": ["High Performance Graphics (HPG) 2026 — Paper, Presentation"],
+      "sub": [
+        "Warp-Level Culling for Efficient Blending in 3D Gaussian Splatting"
+      ],
+      "date": "July 2026"
+    },
+    {
+      "title": ["Society for Neuroscience (SfN) 2025 — Poster, Exhibitor"],
+      "sub": [
+        "Complete automation of simultaneous multi-region electrophysiology recordings"
+      ],
+      "date": "November 2025"
+    },
+    {
+      "title": ["2025 UCL Neuropixels Workshop — Talk"],
+      "sub": [
+        "Pinpoint, multi-probe automation tools, and remote-control demonstration"
+      ],
+      "date": "October 2025"
+    },
+    {
+      "title": ["2025 Neuropixels and OpenScope Workshop — Talk"],
+      "sub": [
+        "Pinpoint, multi-probe automation tools, and remote-control demonstration"
+      ],
+      "date": "June 2025"
+    },
+    {
+      "title": [
+        "39th IEEE/ACM International Conference on Automated Software Engineering (ASE 2024) — Paper"
+      ],
+      "sub": ["Evaluation of Version Control Merge Tools"],
+      "date": "November 2024"
+    },
+    {
+      "title": ["Society for Neuroscience (SfN) 2024 — Poster, Exhibitor"],
+      "sub": [
+        "Remote control and automation of simultaneous multi-region electrophysiology recordings"
+      ],
+      "date": "October 2024"
+    },
+    {
+      "title": ["2024 Neuropixels and OpenScope Workshop — Talk"],
+      "sub": ["Pinpoint, automation tools, and remote-control demonstration"],
+      "date": "June 2024"
+    },
+    {
+      "title": [
+        "2024 University of Washington Undergraduate Research Symposium — Poster"
+      ],
+      "sub": [
+        "Automating Multi-probe Electrophysiology Insertions for Simultaneous Multi-region Recordings"
+      ],
+      "date": "May 2024"
+    },
+    {
+      "title": ["Society for Neuroscience (SfN) 2023 — Poster"],
+      "sub": [
+        "Automating Multi-probe Electrophysiology Insertions for Simultaneous Multi-region Recordings"
+      ],
+      "date": "November 2023"
+    },
+    {
+      "title": ["2023 Neuropixels and OpenScope Workshop — Talk"],
+      "sub": ["Pinpoint, automation tools, and remote-control demonstration"],
+      "date": "June 2023"
+    },
+    {
+      "title": [
+        "2023 University of Washington Undergraduate Research Symposium — Poster"
+      ],
+      "sub": [
+        "Automating Multi-probe Insertions to Improve the Efficiency and Reproducibility of Electrophysiology Experiments"
+      ],
+      "date": "May 2023"
+    },
+    {
+      "title": [
+        "2023 Allen School Undergraduate and Master's Research Showcase – Poster"
+      ],
+      "sub": [
+        "Automating Multi-probe Insertions to Improve the Efficiency and Reproducibility of Electrophysiology Experiments"
+      ],
+      "date": "May 2023"
+    }
+  ]
+}

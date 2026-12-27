@@ -1,0 +1,169 @@
+{
+  "kind": "awards",
+  "entries": [
+    {
+      "title": ["Outstanding Computer Science & Engineering Senior Award"],
+      "date": "June 2025"
+    },
+    {
+      "title": ["TreeHacks 2025 Edge AI Track 1st Place Winner"],
+      "sub": [
+        {
+          "href": "https://devpost.com/software/survivex",
+          "text": "SurviveX"
+        },
+        ": Your hands-free conversational survival assistant."
+      ],
+      "date": "February 2025"
+    },
+    {
+      "title": [
+        {
+          "href": "https://cra.org/crae/awards/cra-outstanding-undergraduate-researchers/",
+          "text": "CRA Outstanding Undergraduate Researcher Award"
+        },
+        " 2024 — 2025"
+      ],
+      "sub": ["Honorable Mention"],
+      "date": "December 2024"
+    },
+    {
+      "title": [
+        {
+          "href": "https://www.hackster.io/contests/amd2023",
+          "text": "AMD & Hackster.io \"Pervasive AI Developer Contest with AMD\""
+        },
+        ": Generative AI - Radeon Pro W7900 3rd Place"
+      ],
+      "sub": [
+        {
+          "href": "https://www.hackster.io/Microbob/blender-ai-assistant-4a6332",
+          "text": "Blender AI Assistant"
+        }
+      ],
+      "date": "October 2024"
+    },
+    {
+      "title": ["DubHacks 2023: Best Use of GitHub"],
+      "sub": [
+        {
+          "href": "https://github.com/PearPantry/pearpantry.github.io",
+          "text": "PearPantry: Pantry and grocery management system"
+        }
+      ],
+      "date": "December 2023"
+    },
+    {
+      "title": [
+        "Google Developers Solution Challenge (GDSC) 2023: Top 100 Finalists"
+      ],
+      "sub": [
+        {
+          "href": "https://github.com/getgoji/goji-chrome-extension",
+          "text": "Goji: A Chrome extension that helps you see how sustainable your favorite fashion brands are!"
+        }
+      ],
+      "date": "April 2023"
+    },
+    {
+      "title": ["DubHacks 2022: Track Finalist"],
+      "sub": [
+        {
+          "href": "https://github.com/getgoji/goji-chrome-extension",
+          "text": "Goji: A Chrome extension that helps you see how sustainable your favorite fashion brands are!"
+        }
+      ],
+      "date": "December 2022"
+    },
+    {
+      "title": ["UW Maker Summit 2022: 2nd place short-form video"],
+      "sub": [
+        {
+          "href": "https://youtube.com/shorts/i2U1t04zpRg?feature=share",
+          "text": "Traveling to a new world"
+        }
+      ],
+      "date": "April 2022"
+    },
+    {
+      "title": [
+        {
+          "href": "https://itch.io/jam/the-completion-jam",
+          "text": "Deynum Studios' The Completion Jam"
+        },
+        ": 1st Place Gameplay (3rd Place Overall)"
+      ],
+      "sub": [
+        {
+          "href": "https://option2games.itch.io/spectral-shift",
+          "text": "Spectral Shift"
+        }
+      ],
+      "date": "January 2021"
+    },
+    {
+      "title": [
+        {
+          "href": "https://www.hackster.io/contests/maximunleash#category-56",
+          "text": "Maxim Integrated & Hackster.io \"Unleash Invisible Intelligence\""
+        },
+        ": Sports & Fashion 1st Place"
+      ],
+      "sub": [
+        {
+          "href": "https://www.hackster.io/Microbob/invyu-the-maker-s-wearable-heads-up-display-5334ff",
+          "text": "InVyu: The Maker's Wearable Heads-Up Display"
+        }
+      ],
+      "date": "August 2018"
+    },
+    {
+      "title": [
+        {
+          "href": "https://www.hackster.io/contests/onion#category-219",
+          "text": "Onion.io & Hackster.io \"Onion.io Presents the Summer '17 Omega-thon\""
+        },
+        ": 3rd Place"
+      ],
+      "sub": [
+        {
+          "href": "https://www.hackster.io/Microbob/whatyouneed-b63b8f",
+          "text": "WhatYouNeed"
+        }
+      ],
+      "date": "September 2017"
+    },
+    {
+      "title": [
+        {
+          "href": "https://www.hackster.io/contests/EarthDayPlanetPulse#category-211",
+          "text": "Onion.io & Hackster.io \"Onion.io Presents the Summer '17 Omega-thon\""
+        },
+        ": 3rd Place Student"
+      ],
+      "sub": [
+        {
+          "href": "https://www.hackster.io/Microbob/enlight-sunset-v1-dcb35e",
+          "text": "EnLight (Sunset) v1"
+        }
+      ],
+      "date": "August 2017"
+    },
+    {
+      "title": [
+        {
+          "href": "https://www.hackster.io/contests/HomeandOfficeFuture#category-179",
+          "text": "MediaTek Labs & Hackster.io \"The Future of Smart Home and Office is Here!\""
+        },
+        ": 1st Place Project Americas Region"
+      ],
+      "sub": [
+        {
+          "href": "https://www.hackster.io/Microbob/eud1-dev-cbef0c",
+          "text": "EUD1_Dev"
+        }
+      ],
+      "date": "April 2017"
+    }
+  ]
+}

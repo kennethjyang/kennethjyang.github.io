@@ -1,0 +1,92 @@
+{
+  "kind": "recent-work",
+  "entries": [
+    {
+      "title": "Predoctorate Graphics Research Internship",
+      "adviser": "Advised by Dr. George Drettakis (INRIA GraphDeco) and Professor Gilbert Bernstein (UW PLSE/GRAIL)",
+      "start": "March 2024",
+      "end": "June 2026",
+      "bullets": [
+        {
+          "segments": [
+            "Optimize rendering kernels to accelerate ",
+            {
+              "href": "https://github.com/nerficg-project/faster-gaussian-splatting/tree/3cb0b755e2166b04a874a870e04dccd7eca6aec3",
+              "text": "3D Gaussian Splatting's rasterizer"
+            },
+            "."
+          ],
+          "tags": ["CUDA", "C++"]
+        },
+        {
+          "segments": [
+            "Develop novel algorithms for rasterizing millions of transparencies."
+          ],
+          "tags": ["Python"]
+        }
+      ]
+    },
+    {
+      "title": "Software Research Assistant",
+      "adviser": "Advised by Professor Nicholas Steinmetz (UW Neurobiology) and Dr. Daniel Birman (Allen Institute for Neural Dynamics)",
+      "start": "June 2022",
+      "end": "October 2025, June 2026 — August 2026",
+      "bullets": [
+        {
+          "segments": [
+            "Developed ",
+            {
+              "href": "https://github.com/AllenNeuralDynamics/pinpoint",
+              "text": "Pinpoint V (v5)"
+            },
+            ", a next-generation in vivo electrophysiology planning and automation tool."
+          ],
+          "tags": ["Vue"]
+        },
+        {
+          "segments": [
+            "Developed surgery automation system for ",
+            {
+              "href": "https://pinpoint.virtualbrainlab.org/",
+              "text": "Pinpoint v2/v3"
+            },
+            " (see Pinpoint)."
+          ],
+          "tags": ["Vue", "Unity", "C#"]
+        },
+        {
+          "segments": [
+            "Developed ",
+            {
+              "href": "https://ephys-link.virtualbrainlab.org/",
+              "text": "Ephys Link"
+            },
+            ", an open-source communication platform for electrophysiology manipulators and client software."
+          ],
+          "tags": ["Python"]
+        },
+        {
+          "segments": ["Built Pinpoint v2/v3's website."],
+          "tags": ["Astro", "Tailwind"]
+        },
+        {
+          "segments": [
+            "Presented posters and exhibits at the ",
+            {
+              "href": "https://www.sfn.org/",
+              "text": "Society for Neuroscience"
+            },
+            " (SfN) 2023, 2024, and 2025 conferences."
+          ],
+          "tags": []
+        },
+        {
+          "segments": [
+            "Taught workshops and webinars at The Allen Institute and University College London."
+          ],
+          "tags": []
+        }
+      ]
+    }
+  ]
+}

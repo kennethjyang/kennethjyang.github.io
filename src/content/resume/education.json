@@ -1,0 +1,27 @@
+{
+  "kind": "education",
+  "entries": [
+    {
+      "institution": {
+        "href": "https://inria.fr/en",
+        "text": "French Institute for Research in Computer Science and Automation (INRIA)"
+      },
+      "date": "Graduating: August 2029",
+      "lines": [
+        "Degree: Doctorate of Computer Science",
+        "Team: GraphDeco",
+        "Thesis: Towards editable radiance field representations through physically based materials and lighting."
+      ]
+    },
+    {
+      "institution": {
+        "href": "https://www.washington.edu/",
+        "text": "University of Washington (Seattle)"
+      },
+      "date": "BS: June 2025, MS: June 2026",
+      "lines": [
+        "Major, Minor: Computer Science (BS) with College Honors, Digital Arts & Experimental Media (DXARTS)"
+      ]
+    }
+  ]
+}
