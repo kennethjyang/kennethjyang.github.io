@@ -37,8 +37,8 @@ Static site, no backend, no auth. Everything shipped to `dist/` is public — th
 - **Never amend a commit.** Use additional commits instead.
 - Never force push.
 - **Skill execution is NOT implied authorization for branches, pushes, or PRs.** A skill's directives do not authorize creating a branch, pushing, or opening a PR. Do these only when the user explicitly asks. Never commit directly to `main`.
-- **One `ovnfs` checkout per change, living on the main folder's branch.** `ovnfs` is a copy-on-write sandbox of the folder as it exists at open time — it is not a git worktree and creates no branch; commits made inside a checkout are invisible to the main folder until landed. Explore is read-only: no checkout. Before the first file-creating step (e.g. `openspec propose`), create the feature branch in the main folder, then `P=$(ovnfs new --name <change>)`. All edits, verification, and commits happen in `$P` only; never edit files directly in the main repo folder, including `AGENTS.md` itself. Use the default `new` (not `--rev`, which drops uncommitted edits) for real work; `--rev` / `ovnfs run --rev` is for disposable verification only. Use a single checkout for the whole change — propose, spec tweaks, implement, verify, and archive all happen inside it. Do not use `ovnfs apply` for implementation; reserve it for an uncommitted handoff only.
-- **Return once, at the end, from the main folder:** `ovnfs land <change>` (with `--rebase` if the branch moved, `--markers` if folder edits conflict) to put the checkout's commits on the checked-out branch, then `ovnfs rm <change>`. Push and PR only from the main folder, after landing. Never land onto `main`.
+- **One `ovnfs` checkout per change, on its own branch, inside the checkout.** `ovnfs` is a copy-on-write sandbox of the folder as it exists at open time — it is not a git worktree and creates no branch. The checkout inherits `origin`, so it is a full workspace: commit and push to its branch from inside `$P`; `land` is not required. Explore is read-only: no checkout. Before the first file-creating step (e.g. `openspec propose`), open the checkout while the main folder is on `main` and create its branch there: `P=$(ovnfs new --name <change>)` then `git -C "$P" checkout -b <type>/<change>`. Do NOT create the branch in the main folder first — a checkout opened from a folder already on another change's branch inherits that branch, so parallel changes collide on one branch. The main folder stays on `main` and is never used for a change's edits; it only pulls after a PR merges. All edits, verification, commits, and pushes happen in `$P` only; never edit files directly in the main repo folder, including `AGENTS.md` itself. Use the default `new` (not `--rev`, which drops uncommitted edits) for real work; `--rev` / `ovnfs run --rev` is for disposable verification only. Use a single checkout for the whole change — propose, spec tweaks, implement, verify, and archive all happen inside it. Parallel changes get parallel checkouts and branches: `ovnfs new --name <change-a>` and `ovnfs new --name <change-b>`, each branched in its own checkout. A checkout inherits the main folder's uncommitted and untracked files at open time, so open each checkout before its first edit and never open a second change's checkout after the first change's files already exist in the main folder. A checkout's refs are a copy from open time: `git fetch origin` and merge `origin/main` before pushing if another change may have merged meanwhile. Do not use `ovnfs apply` for implementation; reserve it for an uncommitted handoff only.
+- **Do not land; close only on manual request.** Push, then leave the checkout open for review feedback and follow-up commits — do not `ovnfs rm` it on push. Close it with `ovnfs rm <change>` only when the user explicitly asks. The branch lives on the remote and is PR'd there; after the PR merges, update the main folder with `git pull` on `main`. Do not `ovnfs land`: landing would put the commits on whatever branch the main folder happens to be on. Nothing unpushed survives `ovnfs rm` — commits that were never pushed are gone, so push before closing. First push sets the upstream: `git push -u origin <type>/<change>`.
 
 ### 1.4 Core Principles
 
@@ -182,17 +182,16 @@ chore: pin all dependencies in pnpm-lock.yaml
 
 - Main branch is `main`.
 - Feature branches: `feat/<short-desc>` or `fix/<short-desc>`.
-- **Do not create a new branch** unless (a) the current branch is `main`, or (b) the user explicitly asks for a new branch. If already on a non-`main` branch, work on that branch as-is — do not branch off it or rename it.
-- When on `main` and a change is requested, create a feature branch first instead of editing `main` directly.
-- Never push or open a PR unless the user explicitly asks. Leave changes unpushed / uncommitted-on-remote; report what was changed and let the user decide.
+- **One branch per change, created inside its `ovnfs` checkout** (`git -C "$P" checkout -b <type>/<short-desc>`), never in the main folder. The main folder stays on `main` and only ever pulls; a non-`main` branch in the main folder is a leftover, not a workspace for new work — do not work on it as-is, and do not branch off it. When on `main` and a change is requested, open a checkout first, then branch inside it instead of editing `main` directly.
+- Never push or open a PR unless the user explicitly asks. Push from inside the checkout (`git push -u origin <type>/<short-desc>` on first push), never from the main folder. Leave changes unpushed / uncommitted-on-remote; report what was changed and let the user decide.
 
 ### 5.2.1 Agent Workflow
 
 Default workflow (no branch, push, or PR unless the user asks):
 
-1. Check the current branch. If on `main`, create a feature branch (`git checkout -b docs/<short-desc>`, or `feat/`/`fix/`); if already on a non-`main` branch, stay on it.
-2. Open one `ovnfs` checkout (`P=$(ovnfs new --name <change>)`) and make all changes and commits there. Verify in the checkout (`pnpm format:check`, `pnpm check`, `pnpm build`).
-3. Land once from the main folder (`ovnfs land <change>`), then `ovnfs rm <change>`. Stop. Do not push and do not open a PR unless the user explicitly asks. Report the branch, files changed, and verification results.
+1. Open one `ovnfs` checkout per change while the main folder is on `main`, and create its branch inside it: `P=$(ovnfs new --name <change>)`, then `git -C "$P" checkout -b <type>/<short-desc>`. The branch lives in the checkout, not the folder. If the main folder is on a non-`main` branch, switch it back to `main` first; never create the branch in the main folder first.
+2. Write, commit, and push in `$P` only (verify in the checkout: `pnpm format:check`, `pnpm check`, `pnpm build`). Parallel changes use parallel checkouts, each with its own branch; the main folder is never edited for a change. Never edit files directly in the main repo folder, including `AGENTS.md` itself. First push sets the upstream: `git push -u origin <type>/<short-desc>`.
+3. When pushed, leave the checkout open — do not close it on push, and do not `ovnfs land`. The branch is PR'd on the remote; after the PR merges, update the main folder with `git pull` on `main`. Close the checkout with `ovnfs rm <change>` only when the user explicitly asks. Stop. Do not push and do not open a PR unless the user explicitly asks. Report the branch, files changed, and verification results.
 4. Never commit or push directly to `main` or `master` — but also never assume the user wants a commit/push at all; commit only when asked, or when a skill explicitly requires it and the user has agreed to that skill's workflow for this task.
 
 ### 5.3 Code Review
@@ -241,6 +240,8 @@ Discovery notes about the codebase.
 - Astro 7.5.2; `tsconfig` already `strict`.
 - No `.github/` directory exists today.
 - Favicons live in `public/`.
+- Parallel `openspec` changes: one `ovnfs` checkout + one branch per change, branch created inside the checkout. A checkout opened from a folder already on a feature branch inherits that branch, and a checkout opened after another change's files exist in the main folder inherits those files — open each checkout before its first edit and branch inside it. The `openspec-*` skills contain no `ovnfs` or branch guidance; §1.3/§5.2.1 is the only gate for this.
+- Checkouts inherit `origin`: commit and push from inside the checkout (`git push -u origin` first time), no `land`. Leave the checkout open after pushing; `ovnfs rm` only on a manual request. Refs are frozen at open time, so `git fetch origin` and merge `origin/main` before pushing if another change may have merged. Unpushed commits do not survive `ovnfs rm`.
 
 ---
 
@@ -252,4 +253,4 @@ Discovery notes about the codebase.
 - [ ] Preview smoke test done.
 - [ ] No hardcoded secrets or client-side secrets introduced.
 - [ ] No adapter/`base`/`site` added.
-- [ ] Change is not on `main` (branch created only if starting on `main` or user asked); no push/PR was made unless the user explicitly asked.
+- [ ] Change is not on `main` (checkout opened from `main`, branch created inside the checkout); no push/PR was made unless the user explicitly asked.
