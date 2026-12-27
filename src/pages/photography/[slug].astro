@@ -1,7 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import "../../styles/global.css";
-import { photoshootSlug } from "../../lib/photoshoots";
+import { formatEventDate, photoshootSlug } from "../../lib/photoshoots";
 
 export async function getStaticPaths() {
   const entries = await getCollection("photography");
@@ -29,7 +29,9 @@ const { entry } = Astro.props;
         ← Back to photography
       </a>
       <h1 class="text-4xl font-bold">{entry.data.name}</h1>
-      <p class="py-2 text-base-content/70">{entry.data.eventDate}</p>
+      <p class="py-2 text-base-content/70">
+        {formatEventDate(entry.data.eventDate)}
+      </p>
       <div class="flex flex-wrap gap-1 pb-6">
         {entry.data.tags.map((tag) => (
           <span class="badge badge-outline">{tag}</span>

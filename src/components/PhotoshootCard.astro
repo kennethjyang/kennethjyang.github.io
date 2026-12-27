@@ -1,6 +1,10 @@
 ---
 import type { Photoshoot } from "../lib/photoshoots";
-import { photoshootSlug, thumbnailMedia } from "../lib/photoshoots";
+import {
+  formatEventDate,
+  photoshootSlug,
+  thumbnailMedia,
+} from "../lib/photoshoots";
 
 interface Props {
   entry: Photoshoot;
@@ -33,7 +37,9 @@ const thumbnail = thumbnailMedia(entry);
     </figure>
     <div class="card-body">
       <h2 class="card-title">{entry.data.name}</h2>
-      <p class="text-base-content/70">{entry.data.eventDate}</p>
+      <p class="text-base-content/70">
+        {formatEventDate(entry.data.eventDate)}
+      </p>
     </div>
   </a>
   <div class="mt-auto flex flex-wrap gap-1 px-4 pb-4">
