@@ -21,10 +21,28 @@ def gh(*args):
         raise RuntimeError(f"gh {' '.join(args)} failed: {result.stderr.strip()[:300]}")
     return json.loads(result.stdout)
 
-
 def release_assets(tag):
-    release = gh("release", "view", tag, "--json", "id,assets")
-    return {a["name"] for a in release["assets"]}
+    # Paginated REST listing is authoritative; `gh release view --json assets`
+    # truncates the embedded asset list.
+    token = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True).stdout.strip()
+    def api(path):
+        req = urllib.request.Request(
+            "https://api.github.com" + path,
+            headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"},
+        )
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            return json.load(resp)
+    release_id = api(f"/repos/{REPO}/releases/tags/{tag}")["id"]
+    names, page = set(), 1
+    while True:
+        batch = api(f"/repos/{REPO}/releases/{release_id}/assets?per_page=100&page={page}")
+        if not batch:
+            break
+        names.update(a["name"] for a in batch)
+        if len(batch) < 100:
+            break
+        page += 1
+    return names
 
 
 def head(url):

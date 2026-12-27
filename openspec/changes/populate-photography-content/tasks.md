@@ -14,10 +14,10 @@
 
 ## 3. Release hosting
 
-- [ ] 3.1 Create the required `v0.0.1-N` releases and upload compressed assets in chunks of at most 950 using the slugified path asset names; verify the uploaded asset manifest matches the local file manifest.
-- [ ] 3.2 Resume any partial upload by existing release and asset names, then verify representative public asset URLs return HTTPS 200 and every catalog URL corresponds to an uploaded asset.
+- [x] 3.1 Create the required `v0.0.1-N` releases and upload compressed assets in chunks of at most 950 using the slugified path asset names; verify the uploaded asset manifest matches the local file manifest.
+- [x] 3.2 Resume any partial upload by existing release and asset names, then verify representative public asset URLs return HTTPS 200 and every catalog URL corresponds to an uploaded asset.
 
 ## 4. Final integration verification
 
-- [ ] 4.1 Run `pnpm format:check`, `pnpm check`, and `pnpm build` after the final edits; verify zero errors and a successful production build.
-- [ ] 4.2 Start the production preview and smoke-test the photography index and representative galleries; verify cards, thumbnails, collection ordering, and release media URLs render without placeholder content.
+- [x] 4.1 Run `pnpm format:check`, `pnpm check`, and `pnpm build` after the final edits; verify zero errors and a successful production build.
+- [x] 4.2 Start the production preview and smoke-test the photography index and representative galleries; verify cards, thumbnails, collection ordering, and release media URLs render without placeholder content.
