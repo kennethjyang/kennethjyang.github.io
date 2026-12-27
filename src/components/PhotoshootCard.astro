@@ -15,7 +15,7 @@ const thumbnail = thumbnailMedia(entry);
   data-tags={entry.data.tags.join(" ").toLowerCase()}
 >
   <a href={`/photography/${photoshootSlug(entry)}/`} class="flex flex-col">
-    <figure class="aspect-video overflow-hidden">
+    <figure class="aspect-square overflow-hidden">
       {thumbnail ? (
         <img
           src={thumbnail.url}
