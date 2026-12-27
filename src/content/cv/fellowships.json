@@ -1,0 +1,17 @@
+{
+  "kind": "fellowships",
+  "entries": [
+    {
+      "title": ["Washington Research Foundation (WRF) Fellowship"],
+      "sub": [
+        "Complete Automation of Simultaneous Multi-region Electrophysiology Recordings"
+      ],
+      "date": "August 2024 — June 2025"
+    },
+    {
+      "title": ["Mary Gates Research Scholarship"],
+      "sub": ["Pinpoint: Electrophysiology Planning and Automation Tool"],
+      "date": "March 2023 — June 2023"
+    }
+  ]
+}

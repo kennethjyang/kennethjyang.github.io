@@ -1,0 +1,37 @@
+{
+  "kind": "education",
+  "entries": [
+    {
+      "institution": "Inria",
+      "location": "Sophia Antipolis Cedex, France",
+      "program": "GRAPHics and Design with hEterogenous COntent (GraphDeco) team",
+      "details": [
+        "Degree: Doctorate of Computer Science",
+        "Thesis: Towards editable radiance field representations through physically based materials and lighting.",
+        "Expected Graduation: August 2029"
+      ]
+    },
+    {
+      "institution": "University of Washington",
+      "location": "Seattle, Washington, USA",
+      "program": "Paul G. Allen School of Computer Science & Engineering",
+      "details": [
+        "Major: Computer Science (MS)",
+        "Graduated: June 2026",
+        "GPA: 3.98"
+      ]
+    },
+    {
+      "institution": "University of Washington",
+      "location": "Seattle, Washington, USA",
+      "program": "Paul G. Allen School of Computer Science & Engineering",
+      "details": [
+        "Major: Computer Science (BS)",
+        "Minor: Digital Arts & Experimental Media (DXARTS)",
+        "With College Honors in Computer Science",
+        "Graduated: June 2025",
+        "GPA: 3.89"
+      ]
+    }
+  ]
+}

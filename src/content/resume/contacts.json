@@ -1,0 +1,17 @@
+{
+  "kind": "contacts",
+  "entries": [
+    {
+      "href": "mailto:kjy@is88.com",
+      "text": "kjy@is88.com"
+    },
+    {
+      "href": "https://github.com/kennethjyang",
+      "text": "https://github.com/kennethjyang"
+    },
+    {
+      "href": "https://www.linkedin.com/in/kenneth-j-yang/",
+      "text": "https://www.linkedin.com/in/kenneth-j-yang/"
+    }
+  ]
+}
