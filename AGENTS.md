@@ -37,7 +37,8 @@ Static site, no backend, no auth. Everything shipped to `dist/` is public — th
 - **Never amend a commit.** Use additional commits instead.
 - Never force push.
 - **Skill execution is NOT implied authorization for branches, pushes, or PRs.** A skill's directives do not authorize creating a branch, pushing, or opening a PR. Do these only when the user explicitly asks. Never commit directly to `main`.
-- **All agent-written changes must happen first in an `ovnfs` checkout, leaving the main repo folder untouched.** Create a checkout first (`cd <repo> && ovnfs new --name <name>`), make and verify all edits there, then land only via `ovnfs land` (or `ovnfs apply` for uncommitted edits) after verification. Never edit files directly in the main repo folder, including `AGENTS.md` itself.
+- **One `ovnfs` checkout per change, living on the main folder's branch.** `ovnfs` is a copy-on-write sandbox of the folder as it exists at open time — it is not a git worktree and creates no branch; commits made inside a checkout are invisible to the main folder until landed. Explore is read-only: no checkout. Before the first file-creating step (e.g. `openspec propose`), create the feature branch in the main folder, then `P=$(ovnfs new --name <change>)`. All edits, verification, and commits happen in `$P` only; never edit files directly in the main repo folder, including `AGENTS.md` itself. Use the default `new` (not `--rev`, which drops uncommitted edits) for real work; `--rev` / `ovnfs run --rev` is for disposable verification only. Use a single checkout for the whole change — propose, spec tweaks, implement, verify, and archive all happen inside it. Do not use `ovnfs apply` for implementation; reserve it for an uncommitted handoff only.
+- **Return once, at the end, from the main folder:** `ovnfs land <change>` (with `--rebase` if the branch moved, `--markers` if folder edits conflict) to put the checkout's commits on the checked-out branch, then `ovnfs rm <change>`. Push and PR only from the main folder, after landing. Never land onto `main`.
 
 ### 1.4 Core Principles
 
@@ -190,8 +191,8 @@ chore: pin all dependencies in pnpm-lock.yaml
 Default workflow (no branch, push, or PR unless the user asks):
 
 1. Check the current branch. If on `main`, create a feature branch (`git checkout -b docs/<short-desc>`, or `feat/`/`fix/`); if already on a non-`main` branch, stay on it.
-2. Make changes and verify (`pnpm format:check`, `pnpm check`, `pnpm build`).
-3. Stop. Do not push and do not open a PR unless the user explicitly asks. Report the branch, files changed, and verification results.
+2. Open one `ovnfs` checkout (`P=$(ovnfs new --name <change>)`) and make all changes and commits there. Verify in the checkout (`pnpm format:check`, `pnpm check`, `pnpm build`).
+3. Land once from the main folder (`ovnfs land <change>`), then `ovnfs rm <change>`. Stop. Do not push and do not open a PR unless the user explicitly asks. Report the branch, files changed, and verification results.
 4. Never commit or push directly to `main` or `master` — but also never assume the user wants a commit/push at all; commit only when asked, or when a skill explicitly requires it and the user has agreed to that skill's workflow for this task.
 
 ### 5.3 Code Review
