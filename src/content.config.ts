@@ -184,7 +184,6 @@ const resume = defineCollection({
   ]),
 });
 
-
 export type WorkEntry = z.infer<typeof cvWorkEntrySchema>;
 export type EducationEntry = z.infer<typeof cvEducationEntrySchema>;
 export type CvPublication = z.infer<typeof cvPublicationSchema>;
