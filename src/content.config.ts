@@ -32,7 +32,7 @@ const collectionSchema = z.object({
 const photoshootSchema = z.object({
   name: z.string().min(1),
   eventDate: z.iso.date(),
-  tags: z.array(z.string().min(1)),
+  tags: z.array(z.enum(["Portrait", "Music", "Event", "Fashion"])),
   thumbnail: z.object({
     collection: z.number().int().nonnegative(),
     media: z.number().int().nonnegative(),
