@@ -12,6 +12,18 @@ export function photoshootSlug(entry: Photoshoot): string {
   return `${slug}-${entry.data.eventDate}`;
 }
 
+const eventDateFormatter = new Intl.DateTimeFormat("en-US", {
+  month: "long",
+  day: "2-digit",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+export function formatEventDate(value: string): string {
+  const [year, month, day] = value.split("-").map(Number);
+  return eventDateFormatter.format(new Date(Date.UTC(year, month - 1, day)));
+}
+
 export function thumbnailMedia(entry: Photoshoot) {
   return entry.data.collections[entry.data.thumbnail.collection]?.media[
     entry.data.thumbnail.media

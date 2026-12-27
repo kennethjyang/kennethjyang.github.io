@@ -1,6 +1,10 @@
 ---
 import type { Photoshoot } from "../lib/photoshoots";
-import { photoshootSlug, thumbnailMedia } from "../lib/photoshoots";
+import {
+  formatEventDate,
+  photoshootSlug,
+  thumbnailMedia,
+} from "../lib/photoshoots";
 
 interface Props {
   entry: Photoshoot;
@@ -11,11 +15,11 @@ const thumbnail = thumbnailMedia(entry);
 ---
 
 <article
-  class="card flex flex-col bg-base-100 shadow-sm"
+  class="card flex flex-col overflow-hidden bg-base-100 shadow-sm"
   data-tags={entry.data.tags.join(" ").toLowerCase()}
 >
   <a href={`/photography/${photoshootSlug(entry)}/`} class="flex flex-col">
-    <figure class="aspect-video overflow-hidden">
+    <figure class="aspect-square overflow-hidden">
       {thumbnail ? (
         <img
           src={thumbnail.url}
@@ -33,7 +37,9 @@ const thumbnail = thumbnailMedia(entry);
     </figure>
     <div class="card-body">
       <h2 class="card-title">{entry.data.name}</h2>
-      <p class="text-base-content/70">{entry.data.eventDate}</p>
+      <p class="text-base-content/70">
+        {formatEventDate(entry.data.eventDate)}
+      </p>
     </div>
   </a>
   <div class="mt-auto flex flex-wrap gap-1 px-4 pb-4">

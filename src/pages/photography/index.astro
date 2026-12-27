@@ -7,7 +7,7 @@ import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 import { getPhotoshoots } from "../../lib/photoshoots";
 
 const photoshoots = await getPhotoshoots();
-const categories = ["Fashion", "Music", "Event"];
+const categories = ["Portrait", "Fashion", "Music", "Event"];
 ---
 
 <html lang="en">
@@ -112,9 +112,9 @@ const categories = ["Fashion", "Music", "Event"];
         />
         <div>
           <h1 class="text-4xl font-bold lg:text-5xl">
-            Seattle-based Portrait and Events Photography
+            Portrait, Fashion, Music, and Events Photography
           </h1>
-          <p class="py-4">$100 / hour base rate.</p>
+          <p class="py-4">$100 / hour</p>
           <button class="btn btn-primary">Book Now</button>
         </div>
       </div>

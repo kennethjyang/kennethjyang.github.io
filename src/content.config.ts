@@ -7,8 +7,10 @@ const mediaItemSchema = z.object({
   url: z.url().refine((url) => url.startsWith("https://")),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
+  originalWidth: z.number().int().positive().optional(),
+  originalHeight: z.number().int().positive().optional(),
   filename: z.string().optional(),
-  capturedAt: z.iso.datetime().optional(),
+  capturedAt: z.iso.datetime({ offset: true }).optional(),
   cameraBody: z.string().optional(),
   lens: z.string().optional(),
   focalLengthMm: z.number().positive().optional(),
@@ -30,7 +32,7 @@ const collectionSchema = z.object({
 const photoshootSchema = z.object({
   name: z.string().min(1),
   eventDate: z.iso.date(),
-  tags: z.array(z.string().min(1)).min(1),
+  tags: z.array(z.enum(["Portrait", "Music", "Event", "Fashion"])),
   thumbnail: z.object({
     collection: z.number().int().nonnegative(),
     media: z.number().int().nonnegative(),

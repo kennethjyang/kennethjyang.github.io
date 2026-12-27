@@ -8,12 +8,22 @@ Provides a build-time-validated photography catalog that generates photoshoot ca
 
 ### Requirement: Photoshoot catalog data
 
-The catalog SHALL represent each photoshoot with a name, event date, string tags, collections, and a thumbnail reference.
+The catalog SHALL represent each photoshoot with a name, event date, tags, collections, and a thumbnail reference. Each tag SHALL be one of "Portrait", "Music", "Event", or "Fashion". The tag array SHALL be allowed to be empty.
+
+#### Scenario: Photoshoot with category tags
+
+- **WHEN** a photoshoot has tags
+- **THEN** each tag is one of "Portrait", "Music", "Event", or "Fashion" and the catalog passes build-time validation
 
 #### Scenario: Photoshoot with nested collections
 
 - **WHEN** a photoshoot contains multiple collections
 - **THEN** the catalog retains the photoshoot metadata and collection structure
+
+#### Scenario: Photoshoot without tags
+
+- **WHEN** a photoshoot has an empty tag array
+- **THEN** the catalog retains the photoshoot and passes build-time validation
 
 ### Requirement: Collection contents
 
@@ -31,12 +41,22 @@ Each collection SHALL contain a name, description, ordered media items, and an o
 
 ### Requirement: Media item data
 
-Each media item SHALL identify whether it is a photo or video, provide an external HTTPS URL, and include pixel width and height. Optional EXIF-like metadata SHALL support filename, capture datetime, camera body, lens, focal length, ISO, aperture, and shutter.
+Each media item SHALL identify whether it is a photo or video, provide an external HTTPS URL, and include required display pixel width and height. The originalWidth and originalHeight fields SHALL be optional and, when present, SHALL describe the source photo dimensions. Optional EXIF-like metadata SHALL support filename, capture datetime, camera body, lens, focal length, ISO, aperture, and shutter.
 
 #### Scenario: Photo with metadata
 
 - **WHEN** a photo includes capture metadata
 - **THEN** the metadata is retained with the media URL and dimensions
+
+#### Scenario: Photo display and original dimensions
+
+- **WHEN** a photo's hosted asset is resized
+- **THEN** width and height describe the hosted asset and originalWidth and originalHeight describe the source photo
+
+#### Scenario: Photo without original dimensions
+
+- **WHEN** a photo omits originalWidth and originalHeight
+- **THEN** the media item remains valid with its required display dimensions
 
 #### Scenario: Video without EXIF metadata
 
@@ -45,21 +65,31 @@ Each media item SHALL identify whether it is a photo or video, provide an extern
 
 ### Requirement: Card thumbnails
 
-Each photoshoot card SHALL use the media item identified by the thumbnail's collection and media indices and apply the focus target's x/y percentages as the thumbnail's CSS object position.
+Each photoshoot card SHALL use the media item identified by the thumbnail's collection and media indices and apply the focus target's x/y percentages as the thumbnail's CSS object position. The card thumbnail SHALL be rendered in a square figure clipped to the card bounds.
 
 #### Scenario: Thumbnail focus target
 
 - **WHEN** a photoshoot has a thumbnail focus target
 - **THEN** the card thumbnail uses the selected media item and positions the image at those percentages
 
+#### Scenario: Square clipped thumbnail
+
+- **WHEN** a photoshoot card renders its thumbnail
+- **THEN** the figure is square and the thumbnail is clipped to the card bounds
+
 ### Requirement: Photography card layout
 
-The photography page SHALL display photoshoot cards in a responsive grid that fills the available page width. Each card SHALL use the "card with badge" style, with each photoshoot tag rendered as a badge along the bottom edge of the card body, below the title and event date. The card SHALL NOT render a separate "View gallery" button; activating the card SHALL navigate to its gallery.
+The photography page SHALL display photoshoot cards in a responsive grid that fills the available page width. Each card SHALL use the "card with badge" style, with each photoshoot tag rendered as a badge along the bottom edge of the card body, below the title and event date. The card SHALL NOT render a separate "View gallery" button; activating the card SHALL navigate to its gallery. The card SHALL display the event date in "Month DD, YYYY" format (e.g. "May 18, 2025").
 
 #### Scenario: Grid card layout
 
 - **WHEN** the photography page renders photoshoot cards
 - **THEN** the cards fill the available page width in a grid, use tag badges along the bottom edge of the card body, and contain no "View gallery" button
+
+#### Scenario: Card event date format
+
+- **WHEN** a photoshoot card renders its event date
+- **THEN** the date is displayed as "Month DD, YYYY"
 
 ### Requirement: Gallery routes
 
@@ -67,8 +97,8 @@ Each photoshoot SHALL generate a static gallery at a route derived from its slug
 
 #### Scenario: Gallery route and ordering
 
-- **WHEN** a photoshoot named "Velvet Night" has event date "2024-08-15"
-- **THEN** its gallery is generated at `/photography/velvet-night-2024-08-15/` and preserves collection/media order
+- **WHEN** a photoshoot named "TCD Showcase 2025 Photos" has event date "2025-05-18"
+- **THEN** its gallery is generated at `/photography/tcd-showcase-2025-photos-2025-05-18/` and preserves collection/media order
 
 ### Requirement: Build-time validation
 
@@ -86,20 +116,20 @@ Catalog data SHALL be validated at build time, and invalid data MUST fail the bu
 
 ### Requirement: Event category label
 
-The photography navigation SHALL label the event category as "Event".
+The photography navigation SHALL label the categories "Portrait", "Fashion", "Music", and "Event".
 
 #### Scenario: Navbar category label
 
 - **WHEN** the photography navbar is rendered
-- **THEN** the event category is labeled "Event"
+- **THEN** the categories are labeled "Portrait", "Fashion", "Music", and "Event"
 
 ### Requirement: Photography category filtering
 
-The photography navigation SHALL provide Fashion, Music, and Event category buttons. When a category button is activated, the photography page SHALL display only photoshoot cards whose tags include the corresponding category badge. The matching tag badge on each visible card SHALL use a filled badge style to indicate that it matched the active filter. Tag badges on cards SHALL be clickable and SHALL apply the same filter as the corresponding navbar category button without navigating to the gallery. While any filter is active, the photography navigation SHALL show an "All" option before the Fashion option, in both the full desktop view and the mobile menu view; activating "All" SHALL clear the filter and hide the "All" option.
+The photography navigation SHALL provide Portrait, Fashion, Music, and Event category buttons, in that order. When a category button is activated, the photography page SHALL display only photoshoot cards whose tags include the corresponding category badge. The matching tag badge on each visible card SHALL use a filled badge style to indicate that it matched the active filter. Tag badges on cards SHALL be clickable and SHALL apply the same filter as the corresponding navbar category button without navigating to the gallery. While any filter is active, the photography navigation SHALL show an "All" option before the Portrait option, in both the full desktop view and the mobile menu view; activating "All" SHALL clear the filter and hide the "All" option.
 
 #### Scenario: Filter photography cards by category
 
-- **WHEN** a user selects the Fashion, Music, or Event category button
+- **WHEN** a user selects the Portrait, Fashion, Music, or Event category button
 - **THEN** only cards containing the corresponding tag badge remain visible and those badges are filled
 
 #### Scenario: Filter by activating a card badge
@@ -133,7 +163,7 @@ The photography navigation SHALL include the existing home-page theme switcher a
 
 ### Requirement: Photography filter URL parameter
 
-The active photography category filter SHALL be represented by a `category` query parameter with value `fashion`, `music`, or `event`. When no category filter is active, the parameter SHALL be absent.
+The active photography category filter SHALL be represented by a `category` query parameter with value `portrait`, `fashion`, `music`, or `event`. When no category filter is active, the parameter SHALL be absent.
 
 #### Scenario: Select a category filter
 

@@ -1,0 +1,435 @@
+{
+  "name": "2026 Oregon Invitational",
+  "eventDate": "2026-01-25",
+  "tags": ["Event"],
+  "thumbnail": {
+    "collection": 0,
+    "media": 25,
+    "focus": {
+      "x": 50,
+      "y": 50
+    }
+  },
+  "collections": [
+    {
+      "name": "Default",
+      "description": "",
+      "media": [
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4959.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 6145,
+          "originalHeight": 4096,
+          "filename": "_DSC4959.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4962.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3732,
+          "originalHeight": 5598,
+          "filename": "_DSC4962.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4975.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3859,
+          "originalHeight": 5788,
+          "filename": "_DSC4975.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4979.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3571,
+          "originalHeight": 5357,
+          "filename": "_DSC4979.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4987.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3557,
+          "originalHeight": 5336,
+          "filename": "_DSC4987.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc4991.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4896,
+          "originalHeight": 7344,
+          "filename": "_DSC4991.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5001.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4681,
+          "originalHeight": 7021,
+          "filename": "_DSC5001.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5009.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 5238,
+          "originalHeight": 7856,
+          "filename": "_DSC5009.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5018.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4632,
+          "originalHeight": 6947,
+          "filename": "_DSC5018.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5029.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5029.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5060.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5060.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5062.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4184,
+          "originalHeight": 6277,
+          "filename": "_DSC5062.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5066.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 6087,
+          "originalHeight": 4058,
+          "filename": "_DSC5066.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5093.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5093.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5123.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 9301,
+          "originalHeight": 6201,
+          "filename": "_DSC5123.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5128.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3434,
+          "originalHeight": 5151,
+          "filename": "_DSC5128.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5135.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4680,
+          "originalHeight": 7019,
+          "filename": "_DSC5135.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5147.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4299,
+          "originalHeight": 6448,
+          "filename": "_DSC5147.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5165.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 5041,
+          "originalHeight": 7561,
+          "filename": "_DSC5165.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5180.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 5679,
+          "originalHeight": 8519,
+          "filename": "_DSC5180.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5192.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3554,
+          "originalHeight": 5332,
+          "filename": "_DSC5192.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5202.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3714,
+          "originalHeight": 5571,
+          "filename": "_DSC5202.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5210.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 6645,
+          "originalHeight": 4430,
+          "filename": "_DSC5210.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5212.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 7005,
+          "originalHeight": 4670,
+          "filename": "_DSC5212.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5214.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 5474,
+          "originalHeight": 3649,
+          "filename": "_DSC5214.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5229.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 5132,
+          "originalHeight": 7698,
+          "filename": "_DSC5229.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5237.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5237.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5274.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 9504,
+          "originalHeight": 6336,
+          "filename": "_DSC5274.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5278.avif",
+          "width": 720,
+          "height": 480,
+          "originalWidth": 3162,
+          "originalHeight": 2108,
+          "filename": "_DSC5278.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5286.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5286.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5294.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5294.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5320.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5320.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5331.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5331.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5360.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 6336,
+          "originalHeight": 9504,
+          "filename": "_DSC5360.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5366.avif",
+          "width": 479,
+          "height": 720,
+          "originalWidth": 4503,
+          "originalHeight": 6754,
+          "filename": "_DSC5366.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5385.avif",
+          "width": 479,
+          "height": 720,
+          "originalWidth": 4999,
+          "originalHeight": 7498,
+          "filename": "_DSC5385.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5406.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4531,
+          "originalHeight": 6796,
+          "filename": "_DSC5406.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5409.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4741,
+          "originalHeight": 7111,
+          "filename": "_DSC5409.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5440.avif",
+          "width": 479,
+          "height": 720,
+          "originalWidth": 4614,
+          "originalHeight": 6922,
+          "filename": "_DSC5440.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5460.avif",
+          "width": 479,
+          "height": 720,
+          "originalWidth": 4663,
+          "originalHeight": 6995,
+          "filename": "_DSC5460.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5482.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4148,
+          "originalHeight": 6222,
+          "filename": "_DSC5482.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5505.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3795,
+          "originalHeight": 5693,
+          "filename": "_DSC5505.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5573.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 2821,
+          "originalHeight": 4231,
+          "filename": "_DSC5573.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5606.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4848,
+          "originalHeight": 7272,
+          "filename": "_DSC5606.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5634.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 4773,
+          "originalHeight": 7159,
+          "filename": "_DSC5634.jpg"
+        },
+        {
+          "kind": "photo",
+          "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/2026-oregon-invitational-dsc5681.avif",
+          "width": 480,
+          "height": 720,
+          "originalWidth": 3874,
+          "originalHeight": 5810,
+          "filename": "_DSC5681.jpg"
+        }
+      ]
+    }
+  ]
+}
