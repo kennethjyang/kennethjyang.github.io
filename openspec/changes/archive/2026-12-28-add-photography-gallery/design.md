@@ -30,6 +30,7 @@ See proposal.md - Why. The detail page currently renders every collection as a s
 9. **Add one shared `BackToTop.astro` component to all three pages.** It stays hidden until scrolling passes a threshold, uses a subtle daisyUI FAB, and returns to the top on activation while respecting reduced-motion preferences.
 10. **Use one shared `ThemeSwitcher.astro` on every page with a theme control** (main, photography index, gallery detail). Its script initializes every `input.theme-controller` on the page from `prefers-color-scheme` and keeps all controllers in sync on change, replacing per-page inline theme scripts. Callers pass an optional `class` for placement; the control itself stays a daisyUI `swap swap-rotate` toggle.
 11. **Generator dimensions account for EXIF rotation.** `scripts/photography-gen/generate.py` reads `rotation` stream side-data from ffprobe and swaps width/height for 90°/270° rotations, so stored display dimensions match the rotated frame. Content generated before this fix was regenerated.
+
 ## Risks / Trade-offs
 
 - Refreshing a live gallery with new children must use a freshly built item set → call `instance.refresh()` with the new children after replacing the container's content; never mutate existing lightGallery items directly.

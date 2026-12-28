@@ -194,7 +194,6 @@ The photography page SHALL apply the category filter represented by the URL when
 - **WHEN** a user opens a photography URL with an unknown `category` value
 - **THEN** all cards remain visible and no category filter is active
 
-
 ### Requirement: Gallery purchase action
 
 The gallery navbar SHALL provide one purchase action for the whole photoshoot. When the photoshoot has a purchase link, the action SHALL link to that URL. When it does not, the action SHALL provide a request-download mail action with a prefilled subject naming the gallery.
