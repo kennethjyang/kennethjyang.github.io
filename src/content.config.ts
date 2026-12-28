@@ -22,10 +22,6 @@ const mediaItemSchema = z.object({
 const collectionSchema = z.object({
   name: z.string().min(1),
   description: z.string(),
-  purchaseLink: z
-    .url()
-    .refine((url) => url.startsWith("https://"))
-    .optional(),
   media: z.array(mediaItemSchema).min(1),
 });
 
@@ -33,6 +29,10 @@ const photoshootSchema = z.object({
   name: z.string().min(1),
   eventDate: z.iso.date(),
   tags: z.array(z.enum(["Portrait", "Music", "Event", "Fashion"])),
+  purchaseLink: z
+    .url()
+    .refine((url) => url.startsWith("https://"))
+    .optional(),
   thumbnail: z.object({
     collection: z.number().int().nonnegative(),
     media: z.number().int().nonnegative(),

@@ -12,7 +12,7 @@ import ResumeWorkEntry from "../components/ResumeWorkEntry.astro";
 import ResumeEducationEntry from "../components/ResumeEducationEntry.astro";
 import ResumeFellowshipRow from "../components/ResumeFellowshipRow.astro";
 import Achievement from "../components/Achievement.astro";
-
+import BackToTop from "../components/BackToTop.astro";
 const cvEntries = await getCollection("cv");
 const resumeEntries = await getCollection("resume");
 
@@ -145,6 +145,7 @@ const resumeSections = [
         <Image
           alt="Master"
           src={master}
+          loading="eager"
           class="max-w-50 lg:max-w-sm h-auto rounded-lg shadow-2xl"
         />
         <div>
@@ -347,5 +348,6 @@ const resumeSections = [
         window.print();
       });
     </script>
+    <BackToTop />
   </body>
 </html>

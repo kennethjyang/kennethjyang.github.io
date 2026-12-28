@@ -1,7 +1,10 @@
 ---
 import { getCollection } from "astro:content";
 import "../../styles/global.css";
+import BackToTop from "../../components/BackToTop.astro";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 import { formatEventDate, photoshootSlug } from "../../lib/photoshoots";
+import { mediaCaption, sortMediaByCaptureDate } from "../../lib/photoshoots";
 
 export async function getStaticPaths() {
   const entries = await getCollection("photography");
@@ -12,6 +15,28 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
+const galleryName = entry.data.name;
+const collections = entry.data.collections.map((collection) => ({
+  name: collection.name,
+  description: collection.description,
+  media: sortMediaByCaptureDate(collection.media).map((item) => ({
+    kind: item.kind,
+    url: item.url,
+    width: item.width,
+    height: item.height,
+    originalWidth: item.originalWidth,
+    originalHeight: item.originalHeight,
+    filename: item.filename ?? "",
+    caption: mediaCaption(item),
+  })),
+}));
+const serializedCollections = JSON.stringify(collections).replace(
+  /</g,
+  "\\u003c",
+);
+const purchaseHref = entry.data.purchaseLink;
+const mailSubject = `Request download: ${galleryName}`;
+const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
 ---
 
 <html lang="en">
@@ -21,14 +46,95 @@ const { entry } = Astro.props;
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>{entry.data.name} — Kenneth J. Yang Photography</title>
+    <title>{galleryName} — Kenneth J. Yang Photography</title>
+    <style>
+      .lg-outer .lg-thumb-item {
+        transition: none;
+      }
+    </style>
   </head>
   <body>
+    <div class="max-lg:collapse bg-base-200 shadow-sm w-full rounded-md">
+      <input id="gallery-navbar-toggle" class="peer hidden" type="checkbox" />
+      <label
+        for="gallery-navbar-toggle"
+        class="fixed inset-0 hidden max-lg:peer-checked:block"
+      ></label>
+      <div class="collapse-title navbar">
+        <div class="navbar-start">
+          <label for="gallery-navbar-toggle" class="btn btn-ghost lg:hidden">
+            <svg
+              aria-label="Menu"
+              xmlns="http://www.w3.org/2000/svg"
+              class="h-5 w-5"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M4 6h16M4 12h8m-8 6h16"
+              />
+            </svg>
+          </label>
+          <a href="/photography/" class="btn btn-ghost btn-circle avatar">
+            <div class="w-10 rounded-full bg-base-300"></div>
+          </a>
+          <span class="truncate font-semibold">{galleryName}</span>
+        </div>
+        <div class="navbar-center hidden lg:flex">
+          <ul class="menu menu-horizontal px-1">
+            {collections.map((collection, index) => (
+              <li>
+                <button
+                  type="button"
+                  data-collection-button={index}
+                  class="btn btn-ghost btn-sm"
+                >
+                  {collection.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="navbar-end flex items-center gap-2">
+          <ThemeSwitcher />
+          {purchaseHref ? (
+            <a
+              href={purchaseHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-primary btn-sm"
+            >
+              Purchase
+            </a>
+          ) : (
+            <a href={mailHref} class="btn btn-primary btn-sm">
+              Request download
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="collapse-content lg:hidden z-1">
+        <ul class="menu">
+          {collections.map((collection, index) => (
+            <li>
+              <button
+                type="button"
+                data-collection-button={index}
+                class="btn btn-ghost btn-sm justify-start"
+              >
+                {collection.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
     <main class="mx-auto w-full max-w-7xl px-4 py-8">
-      <a href="/photography/" class="btn btn-ghost mb-6">
-        ← Back to photography
-      </a>
-      <h1 class="text-4xl font-bold">{entry.data.name}</h1>
       <p class="py-2 text-base-content/70">
         {formatEventDate(entry.data.eventDate)}
       </p>
@@ -38,45 +144,267 @@ const { entry } = Astro.props;
         ))}
       </div>
 
-      {entry.data.collections.map((collection) => (
-        <section class="mb-10">
-          <h2 class="text-2xl font-bold">{collection.name}</h2>
-          <p class="py-2">{collection.description}</p>
-          {collection.purchaseLink && (
-            <a
-              href={collection.purchaseLink}
-              class="link link-primary"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Purchase
-            </a>
-          )}
-          <div class="grid w-full gap-6 pt-4 sm:grid-cols-2 lg:grid-cols-3">
-            {collection.media.map((item) =>
-              item.kind === "photo" ? (
-                <img
-                  src={item.url}
-                  alt={item.filename ?? entry.data.name}
-                  width={item.width}
-                  height={item.height}
-                  class="aspect-video w-full rounded-lg object-cover"
-                  loading="lazy"
-                />
-              ) : (
-                <video
-                  src={item.url}
-                  width={item.width}
-                  height={item.height}
-                  controls
-                  preload="metadata"
-                  class="aspect-video w-full rounded-lg"
-                />
-              ),
-            )}
-          </div>
-        </section>
-      ))}
+      <h2 id="collection-heading" class="text-2xl font-bold"></h2>
+      <p id="collection-description" class="py-2"></p>
+
+      <div id="gallery" class="lg-justified"></div>
+
+      <nav aria-label="Collection navigation" class="flex justify-between pt-6">
+        <button
+          type="button"
+          id="prev-collection"
+          class="btn btn-outline btn-sm invisible"
+        >
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M15 19l-7-7 7-7"
+            />
+          </svg>
+          <span></span>
+        </button>
+        <button
+          type="button"
+          id="next-collection"
+          class="btn btn-outline btn-sm invisible"
+        >
+          <span></span>
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            class="h-4 w-4"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </button>
+      </nav>
     </main>
+
+    <BackToTop />
+
+    <script define:vars={{ serializedCollections }}>
+      window.__COLLECTIONS__ = JSON.parse(serializedCollections);
+    </script>
+    <script>
+      import lightGallery from "lightgallery";
+      import lgThumbnail from "lightgallery/plugins/thumbnail";
+      import lgVideo from "lightgallery/plugins/video";
+      import lgZoom from "lightgallery/plugins/zoom";
+      import lgFullscreen from "lightgallery/plugins/fullscreen";
+      import lgAutoplay from "lightgallery/plugins/autoplay";
+      import lgJustified from "lightgallery/plugins/justified";
+      import "lightgallery/css/lightgallery-core.css";
+      import "lightgallery/css/lg-thumbnail.css";
+      import "lightgallery/css/lg-video.css";
+      import "lightgallery/css/lg-zoom.css";
+      import "lightgallery/css/lg-fullscreen.css";
+      import "lightgallery/css/lg-autoplay.css";
+      import "lightgallery/css/lg-justified.css";
+
+      const COLLECTIONS = (window as unknown as { __COLLECTIONS__: unknown })
+        .__COLLECTIONS__ as Array<{
+        name: string;
+        description: string;
+        media: Array<{
+          kind: "photo" | "video";
+          url: string;
+          width: number;
+          height: number;
+          originalWidth?: number;
+          originalHeight?: number;
+          filename: string;
+          caption: string;
+        }>;
+      }>;
+
+      const galleryEl = document.querySelector("#gallery") as HTMLElement;
+      const heading = document.querySelector(
+        "#collection-heading",
+      ) as HTMLElement;
+      const description = document.querySelector(
+        "#collection-description",
+      ) as HTMLElement;
+      const prevButton = document.querySelector(
+        "#prev-collection",
+      ) as HTMLButtonElement;
+      const nextButton = document.querySelector(
+        "#next-collection",
+      ) as HTMLButtonElement;
+      const collectionButtons = [
+        ...document.querySelectorAll("[data-collection-button]"),
+      ] as HTMLButtonElement[];
+      const built = new Map();
+      if (
+        !galleryEl ||
+        !heading ||
+        !description ||
+        !prevButton ||
+        !nextButton
+      ) {
+        throw new Error("Gallery markup missing");
+      }
+
+      function parseSelected(): number {
+        const raw = new URLSearchParams(window.location.search).get(
+          "collection",
+        );
+        const parsed = raw === null ? NaN : Number(raw);
+        return Number.isInteger(parsed) &&
+          parsed >= 0 &&
+          parsed < COLLECTIONS.length
+          ? parsed
+          : 0;
+      }
+
+      function buildTriggers(index: number): Node[] {
+        const cached = built.get(index);
+        if (cached) return cached;
+        const fragment = document.createDocumentFragment();
+        for (const item of COLLECTIONS[index].media) {
+          const trigger = document.createElement("a");
+          trigger.className = "lg-justified-item";
+          trigger.dataset.subHtml = item.caption;
+          trigger.dataset.lgSize = `${item.originalWidth ?? item.width}-${item.originalHeight ?? item.height}`;
+          trigger.setAttribute(
+            "aria-label",
+            item.filename || COLLECTIONS[index].name,
+          );
+          if (item.kind === "video") {
+            // lightGallery detects HTML5 video only when data-src is absent;
+            // the video URL lives in data-video.source.
+            trigger.dataset.downloadUrl = item.url;
+            trigger.dataset.video = JSON.stringify({
+              source: [{ src: item.url, type: "video/mp4" }],
+              tracks: [],
+              attributes: {},
+            });
+            const play = document.createElement("span");
+            play.className =
+              "flex h-full w-full items-center justify-center bg-base-200";
+            play.innerHTML =
+              '<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="h-10 w-10 fill-current"><path d="M8 5v14l11-7z" /></svg>';
+            trigger.append(play);
+          } else {
+            trigger.dataset.src = item.url;
+            trigger.dataset.downloadUrl = item.url;
+            const img = document.createElement("img");
+            img.src = item.url;
+            img.alt = item.filename || COLLECTIONS[index].name;
+            img.width = item.width;
+            img.height = item.height;
+            img.loading = "lazy";
+            img.decoding = "async";
+            trigger.append(img);
+          }
+          fragment.append(trigger);
+        }
+        const nodes = [...fragment.childNodes];
+        built.set(index, nodes);
+        return nodes;
+      }
+
+      function render(index: number, updateUrl: boolean): void {
+        const collection = COLLECTIONS[index];
+        heading.textContent = collection.name;
+        description.textContent = collection.description;
+        galleryEl.replaceChildren(...buildTriggers(index));
+        instance.refresh();
+
+        for (const button of collectionButtons) {
+          button.classList.toggle(
+            "btn-active",
+            Number(button.dataset.collectionButton) === index,
+          );
+        }
+        const showPrev = index > 0;
+        const showNext = index < COLLECTIONS.length - 1;
+        prevButton.classList.toggle("invisible", !showPrev);
+        nextButton.classList.toggle("invisible", !showNext);
+        if (showPrev) {
+          const span = prevButton.querySelector("span");
+          if (span) span.textContent = COLLECTIONS[index - 1].name;
+        }
+        if (showNext) {
+          const span = nextButton.querySelector("span");
+          if (span) span.textContent = COLLECTIONS[index + 1].name;
+        }
+        if (updateUrl) {
+          const url = new URL(window.location.href);
+          url.searchParams.set("collection", String(index));
+          window.history.pushState({}, "", url);
+        }
+      }
+
+      let current = parseSelected();
+      galleryEl.replaceChildren(...buildTriggers(current));
+
+      const instance = lightGallery(galleryEl, {
+        selector: "a",
+        download: false,
+        counter: false,
+        toolbarOverflow: false,
+        showGestureButtons: false,
+        showMaximizeIcon: false,
+        showZoomInOutIcons: false,
+        justified: true,
+        justifiedRowHeight: 220,
+        justifiedGap: 8,
+        justifiedLastRow: "justify",
+        thumbnail: true,
+        animateThumb: false,
+        autoplay: true,
+        slideShowAutoplay: false,
+        plugins: [
+          lgJustified,
+          lgThumbnail,
+          lgVideo,
+          lgZoom,
+          lgFullscreen,
+          lgAutoplay,
+        ],
+      });
+
+      render(current, false);
+
+      for (const button of collectionButtons) {
+        button.addEventListener("click", () => {
+          current = Number(button.dataset.collectionButton);
+          render(current, true);
+        });
+      }
+      prevButton.addEventListener("click", () => {
+        if (current > 0) {
+          current -= 1;
+          render(current, true);
+        }
+      });
+      nextButton.addEventListener("click", () => {
+        if (current < COLLECTIONS.length - 1) {
+          current += 1;
+          render(current, true);
+        }
+      });
+      window.addEventListener("popstate", () => {
+        current = parseSelected();
+        render(current, false);
+      });
+    </script>
   </body>
 </html>

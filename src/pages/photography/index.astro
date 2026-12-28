@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import master from "../../assets/master.avif";
 import "../../styles/global.css";
 import PhotoshootCard from "../../components/PhotoshootCard.astro";
+import BackToTop from "../../components/BackToTop.astro";
 import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 import { getPhotoshoots } from "../../lib/photoshoots";
 
@@ -108,6 +109,7 @@ const categories = ["Portrait", "Fashion", "Music", "Event"];
         <Image
           alt="Kenneth J. Yang"
           src={master}
+          loading="eager"
           class="max-w-48 lg:max-w-xs h-auto rounded-lg shadow-2xl"
         />
         <div>
@@ -202,9 +204,9 @@ const categories = ["Portrait", "Fashion", "Music", "Event"];
       window.addEventListener("popstate", () => {
         applyFilter(categoryFromUrl());
       });
-
       applyFilter(categoryFromUrl());
     </script>
+    <BackToTop />
     <script is:inline>
       document
         .querySelectorAll("input.theme-controller")
