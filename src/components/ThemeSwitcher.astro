@@ -22,9 +22,22 @@ const svgProps = {
 </label>
 
 <script is:inline>
-  document.querySelectorAll("input.theme-controller").forEach((controller) => {
-    controller.checked = window.matchMedia(
-      "(prefers-color-scheme: dark)",
-    ).matches;
-  });
+  const initThemeControllers = () => {
+    const controllers = document.querySelectorAll("input.theme-controller");
+    controllers.forEach((controller) => {
+      controller.checked = window.matchMedia(
+        "(prefers-color-scheme: dark)",
+      ).matches;
+      controller.addEventListener("change", () => {
+        controllers.forEach((other) => {
+          other.checked = controller.checked;
+        });
+      });
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initThemeControllers);
+  } else {
+    initThemeControllers();
+  }
 </script>

@@ -63,7 +63,7 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
         class="fixed inset-0 hidden max-lg:peer-checked:block"
       ></label>
       <div class="collapse-title navbar">
-        <div class="navbar-start">
+        <div class="navbar-start gap-3">
           <label for="gallery-navbar-toggle" class="btn btn-ghost lg:hidden">
             <svg
               aria-label="Menu"
@@ -81,6 +81,21 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
               />
             </svg>
           </label>
+          <a
+            href="/photography/"
+            class="avatar"
+            aria-label="Back to photography"
+          >
+            <div class="w-10 rounded-full">
+              <Image
+                alt="Kenneth J. Yang"
+                src={master}
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </a>
+          <span class="truncate font-semibold">{galleryName}</span>
         </div>
         {collections.length > 1 && (
           <div class="navbar-center hidden lg:flex">
@@ -100,20 +115,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
           </div>
         )}
         <div class="navbar-end flex items-center gap-2">
-          <a
-            href="/photography/"
-            class="avatar"
-            aria-label="Back to photography"
-          >
-            <div class="w-10 rounded-full">
-              <Image
-                alt="Kenneth J. Yang"
-                src={master}
-                loading="eager"
-                class="h-full w-full object-cover"
-              />
-            </div>
-          </a>
           <ThemeSwitcher />
           {purchaseHref ? (
             <a
@@ -223,13 +224,7 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
       import lgFullscreen from "lightgallery/plugins/fullscreen";
       import lgAutoplay from "lightgallery/plugins/autoplay";
       import lgJustified from "lightgallery/plugins/justified";
-      import "lightgallery/css/lightgallery-core.css";
-      import "lightgallery/css/lg-thumbnail.css";
-      import "lightgallery/css/lg-video.css";
-      import "lightgallery/css/lg-zoom.css";
-      import "lightgallery/css/lg-fullscreen.css";
-      import "lightgallery/css/lg-autoplay.css";
-      import "lightgallery/css/lg-justified.css";
+      import "lightgallery/css/lightgallery-bundle.css";
 
       const COLLECTIONS = (window as unknown as { __COLLECTIONS__: unknown })
         .__COLLECTIONS__ as Array<{
