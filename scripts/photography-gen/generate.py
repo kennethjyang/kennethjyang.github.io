@@ -46,13 +46,20 @@ def run(cmd, timeout=60):
 def probe_dims(path: Path):
     out = run([
         "ffprobe", "-v", "error", "-select_streams", "v:0",
-        "-show_entries", "stream=width,height", "-of", "csv=p=0", str(path),
+        "-show_entries", "stream=width,height:stream_side_data=rotation",
+        "-of", "csv=p=0", str(path),
     ])
-    parts = out.strip().split(",")
+    parts = [part.strip() for part in out.replace("\n", ",").split(",") if part.strip()]
     if len(parts) < 2:
         raise RuntimeError(f"ffprobe returned no dimensions for {path}")
-    return int(parts[0]), int(parts[1])
-
+    width, height = int(parts[0]), int(parts[1])
+    if len(parts) > 2:
+        try:
+            if abs(int(float(parts[2]))) in (90, 270):
+                return height, width
+        except ValueError:
+            pass
+    return width, height
 
 def probe_video_creation(path: Path):
     out = run([

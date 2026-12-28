@@ -2514,8 +2514,8 @@
         {
           "kind": "video",
           "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-5/husky-invitational-2023-cheer.mp4",
-          "width": 405,
-          "height": 720,
+          "width": 720,
+          "height": 405,
           "originalWidth": 1280,
           "originalHeight": 720,
           "filename": "Cheer.mov",

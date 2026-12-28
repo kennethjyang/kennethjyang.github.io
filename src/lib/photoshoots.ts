@@ -36,3 +36,51 @@ export async function getPhotoshoots(): Promise<Photoshoot[]> {
     b.data.eventDate.localeCompare(a.data.eventDate),
   );
 }
+
+export type MediaItem =
+  Photoshoot["data"]["collections"][number]["media"][number];
+
+export function sortMediaByCaptureDate<T extends Pick<MediaItem, "capturedAt">>(
+  media: readonly T[],
+): T[] {
+  return [...media].sort((a, b) => {
+    if (a.capturedAt && b.capturedAt) {
+      return a.capturedAt.localeCompare(b.capturedAt);
+    }
+    if (a.capturedAt) return -1;
+    if (b.capturedAt) return 1;
+    return 0;
+  });
+}
+
+export function escapePlainText(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function mediaCaption(item: MediaItem): string {
+  const parts: string[] = [];
+  if (item.filename) parts.push(item.filename);
+  if (item.capturedAt) {
+    parts.push(
+      new Date(item.capturedAt).toLocaleString("en-US", {
+        dateStyle: "medium",
+        timeStyle: "medium",
+      }),
+    );
+  }
+  if (item.cameraBody) parts.push(item.cameraBody);
+  if (item.lens) parts.push(item.lens);
+  if (item.focalLengthMm !== undefined) parts.push(`${item.focalLengthMm}mm`);
+  if (item.aperture !== undefined) parts.push(`ƒ/${item.aperture}`);
+  if (item.shutter) parts.push(item.shutter);
+  if (item.iso !== undefined) parts.push(`ISO ${item.iso}`);
+  if (item.originalWidth !== undefined && item.originalHeight !== undefined) {
+    parts.push(`${item.originalWidth}×${item.originalHeight}`);
+  }
+  return parts.map(escapePlainText).join(" · ");
+}

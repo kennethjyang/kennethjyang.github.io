@@ -418,8 +418,8 @@
         {
           "kind": "video",
           "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/asana2cee-c0301.mp4",
-          "width": 405,
-          "height": 720,
+          "width": 720,
+          "height": 405,
           "originalWidth": 3840,
           "originalHeight": 2160,
           "filename": "C0301.MP4",
