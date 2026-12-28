@@ -224,7 +224,13 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
       import lgFullscreen from "lightgallery/plugins/fullscreen";
       import lgAutoplay from "lightgallery/plugins/autoplay";
       import lgJustified from "lightgallery/plugins/justified";
-      import "lightgallery/css/lightgallery-bundle.css";
+      import "lightgallery/css/lightgallery-core.css";
+      import "lightgallery/css/lg-thumbnail.css";
+      import "lightgallery/css/lg-video.css";
+      import "lightgallery/css/lg-zoom.css";
+      import "lightgallery/css/lg-fullscreen.css";
+      import "lightgallery/css/lg-autoplay.css";
+      import "lightgallery/css/lg-justified.css";
 
       const COLLECTIONS = (window as unknown as { __COLLECTIONS__: unknown })
         .__COLLECTIONS__ as Array<{
@@ -317,7 +323,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
       }
 
       function render(index: number, updateUrl: boolean): void {
-        const collection = COLLECTIONS[index];
         galleryEl.replaceChildren(...buildTriggers(index));
         instance.refresh();
 
