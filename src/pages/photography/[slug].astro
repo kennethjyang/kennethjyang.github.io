@@ -26,8 +26,6 @@ const collections = entry.data.collections.map((collection) => ({
     url: item.url,
     width: item.width,
     height: item.height,
-    originalWidth: item.originalWidth,
-    originalHeight: item.originalHeight,
     filename: item.filename ?? "",
     caption: mediaCaption(item),
   })),
@@ -224,7 +222,7 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
       import lgFullscreen from "lightgallery/plugins/fullscreen";
       import lgAutoplay from "lightgallery/plugins/autoplay";
       import lgJustified from "lightgallery/plugins/justified";
-      import "lightgallery/css/lightgallery-core.css";
+      import "lightgallery/css/lightgallery.css";
       import "lightgallery/css/lg-thumbnail.css";
       import "lightgallery/css/lg-video.css";
       import "lightgallery/css/lg-zoom.css";
@@ -241,8 +239,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
           url: string;
           width: number;
           height: number;
-          originalWidth?: number;
-          originalHeight?: number;
           filename: string;
           caption: string;
         }>;
@@ -283,7 +279,7 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
           const trigger = document.createElement("a");
           trigger.className = "lg-justified-item";
           trigger.dataset.subHtml = item.caption;
-          trigger.dataset.lgSize = `${item.originalWidth ?? item.width}-${item.originalHeight ?? item.height}`;
+          trigger.dataset.lgSize = `${item.width}-${item.height}`;
           trigger.setAttribute(
             "aria-label",
             item.filename || COLLECTIONS[index].name,

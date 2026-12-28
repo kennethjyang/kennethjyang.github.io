@@ -866,8 +866,8 @@
         {
           "kind": "video",
           "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/andrea-botez-at-vice-c0331.mp4",
-          "width": 405,
-          "height": 720,
+          "width": 720,
+          "height": 405,
           "originalWidth": 3840,
           "originalHeight": 2160,
           "filename": "C0331.MP4",
@@ -876,8 +876,8 @@
         {
           "kind": "video",
           "url": "https://github.com/kennethjyang/kennethjyang.github.io/releases/download/v0.0.1-1/andrea-botez-at-vice-c0332.mp4",
-          "width": 405,
-          "height": 720,
+          "width": 720,
+          "height": 405,
           "originalWidth": 3840,
           "originalHeight": 2160,
           "filename": "C0332.MP4",
