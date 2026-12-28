@@ -43,7 +43,7 @@ The gallery navbar SHALL provide one purchase action for the whole photoshoot. W
 
 ### Requirement: Gallery navigation
 
-The gallery navbar SHALL show the gallery name, the existing theme switcher, the purchase action, and a circular avatar linking to the main photography page. Collection navigation SHALL be available in the center menu on large screens and in a dropdown menu on small screens.
+The gallery navbar SHALL show the gallery name, the existing theme switcher, the purchase action, and a circular avatar linking to the main photography page. The avatar SHALL be the site owner's photo, centered in the circle. Collection navigation SHALL be available in the center menu on large screens and in a dropdown menu on small screens, and SHALL be omitted entirely when the gallery has only one collection.
 
 #### Scenario: Desktop gallery navbar
 
@@ -59,6 +59,11 @@ The gallery navbar SHALL show the gallery name, the existing theme switcher, the
 
 - **WHEN** the gallery avatar is activated
 - **THEN** the user is navigated to the main photography page
+
+#### Scenario: Single-collection gallery navbar
+
+- **WHEN** a gallery has only one collection
+- **THEN** no collection buttons or dropdown menu are shown
 
 ### Requirement: Gallery collection selection
 
@@ -135,6 +140,29 @@ The lightbox toolbar SHALL provide only fullscreen, autoplay, and close controls
 
 - **WHEN** the lightbox opens
 - **THEN** only fullscreen, autoplay, and close controls are shown
+
+### Requirement: Gallery justified layout
+
+Gallery rows SHALL use a justified layout with a row height of 352px and an 8px gap, rendering five items across on desktop, and the last row SHALL be justified.
+
+#### Scenario: Desktop gallery rows
+
+- **WHEN** a gallery is rendered on a large screen
+- **THEN** justified rows use a 352px row height and an 8px gap
+
+### Requirement: Theme switcher synchronization
+
+Every page with a theme control SHALL use the shared theme switcher component. The switcher SHALL initialize all theme controllers on the page from the operating system's color-scheme preference and keep all controllers on the page in sync when one changes.
+
+#### Scenario: Toggle theme with multiple controllers
+
+- **WHEN** a user changes the theme from any controller on a page
+- **THEN** every theme controller on the page reflects the new theme
+
+#### Scenario: Open page with system dark preference
+
+- **WHEN** a user opens a page with a dark system color-scheme preference
+- **THEN** all theme controllers start in the dark position
 
 ### Requirement: Gallery media captions
 

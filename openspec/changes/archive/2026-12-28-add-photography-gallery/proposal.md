@@ -7,8 +7,7 @@ The photography detail page is still a temporary static grid with a back button 
 ## What Changes
 
 - **BREAKING**: Move the optional purchase link from each collection to the photoshoot, so one gallery has one gallery-level purchase action.
-- Replace the detail page's back button and stacked per-collection grids with a responsive navbar, one-collection-at-a-time viewing, URL selection via `?collection=N`, and previous/next collection controls.
-- Add plain-JavaScript lightGallery with justified layout, thumbnails, zoom, HTML5 video, fullscreen, and autoplay; order media by capture time, show EXIF captions, trim the toolbar, and disable thumbnail hover fading.
+- Replace the detail page's back button and stacked per-collection grids with a responsive navbar, one-collection-at-a-time viewing, URL selection via `?collection=N`, and previous/next collection controls. Collection menus render only for multi-collection galleries; the avatar is the site owner's centered photo linking to the main photography page.
 - Lazy-load gallery triggers and photography card thumbnails when they approach the viewport; keep above-the-fold hero images eager.
 - Add a shared, subtle back-to-top FAB to all site pages.
 - Provide a skeleton "Request download" mail action when no purchase link exists.
@@ -25,4 +24,4 @@ The photography detail page is still a temporary static grid with a back button 
 
 ## Impact
 
-Affected code, dependencies, and pages: `src/content.config.ts`, `src/lib/photoshoots.ts`, `src/pages/photography/[slug].astro`, `src/pages/photography/index.astro`, `src/pages/index.astro`, `src/components/PhotoshootCard.astro`, new `src/components/BackToTop.astro`, and the new `lightgallery` dependency with its lockfile update.
+Affected code, dependencies, and pages: `src/content.config.ts`, `src/lib/photoshoots.ts`, `src/pages/photography/[slug].astro`, `src/pages/photography/index.astro`, `src/pages/index.astro`, `src/components/PhotoshootCard.astro`, new `src/components/BackToTop.astro`, new `src/components/ThemeSwitcher.astro`, `scripts/photography-gen/generate.py`, `src/assets/master.avif`, and the new `lightgallery` dependency with its lockfile update.

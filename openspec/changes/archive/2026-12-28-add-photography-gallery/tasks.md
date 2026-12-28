@@ -23,3 +23,11 @@
 ## 5. Integration verification
 
 - [x] 5.1 Run `pnpm format:check`, `pnpm check`, `pnpm build`, and preview smoke tests across all pages; verify gallery switching, lightbox behavior, lazy loading, back-to-top controls, and a clean browser console
+
+## 6. Post-implementation fixes
+
+- [x] 6.1 Extract a shared `src/components/ThemeSwitcher.astro` that self-initializes from `prefers-color-scheme` and keeps all `input.theme-controller` elements in sync; use it on the main page, photography index, and gallery detail page, removing per-page inline theme scripts (`bfda7cc`, `5145659`, `1ff000c`)
+- [x] 6.2 Render collection menus only for multi-collection galleries, use the site owner's centered `master.avif` avatar, drop the per-collection heading/description block, and restore card thumbnails as `object-cover` square crops (`bfda7cc`, `1ddad93`)
+- [x] 6.3 Bundle lightGallery CSS via the full `lightgallery.css` (plus plugin CSS) so the toolbar renders correctly (`5145659`, `1ff000c`, `f9cae2b`)
+- [x] 6.4 Set `justifiedRowHeight: 352` for five-across rows, use display (`width`/`height`) dimensions for `data-lg-size`, and make `scripts/photography-gen/generate.py` swap width/height for 90°/270° EXIF rotations, regenerating affected content (`f9cae2b`, `eea2272`)
+- [x] 6.5 Adjust Tinna's thumbnail focus to `y: 30` (`6e78a20`)
