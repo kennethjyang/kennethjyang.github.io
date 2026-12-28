@@ -3,6 +3,8 @@ import { getCollection } from "astro:content";
 import "../../styles/global.css";
 import BackToTop from "../../components/BackToTop.astro";
 import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
+import { Image } from "astro:assets";
+import master from "../../assets/master.avif";
 import { formatEventDate, photoshootSlug } from "../../lib/photoshoots";
 import { mediaCaption, sortMediaByCaptureDate } from "../../lib/photoshoots";
 
@@ -79,27 +81,39 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
               />
             </svg>
           </label>
-          <a href="/photography/" class="btn btn-ghost btn-circle avatar">
-            <div class="w-10 rounded-full bg-base-300"></div>
-          </a>
-          <span class="truncate font-semibold">{galleryName}</span>
         </div>
-        <div class="navbar-center hidden lg:flex">
-          <ul class="menu menu-horizontal px-1">
-            {collections.map((collection, index) => (
-              <li>
-                <button
-                  type="button"
-                  data-collection-button={index}
-                  class="btn btn-ghost btn-sm"
-                >
-                  {collection.name}
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+        {collections.length > 1 && (
+          <div class="navbar-center hidden lg:flex">
+            <ul class="menu menu-horizontal px-1">
+              {collections.map((collection, index) => (
+                <li>
+                  <button
+                    type="button"
+                    data-collection-button={index}
+                    class="btn btn-ghost btn-sm"
+                  >
+                    {collection.name}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div class="navbar-end flex items-center gap-2">
+          <a
+            href="/photography/"
+            class="avatar"
+            aria-label="Back to photography"
+          >
+            <div class="w-10 rounded-full">
+              <Image
+                alt="Kenneth J. Yang"
+                src={master}
+                loading="eager"
+                class="h-full w-full object-cover"
+              />
+            </div>
+          </a>
           <ThemeSwitcher />
           {purchaseHref ? (
             <a
@@ -117,21 +131,23 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
           )}
         </div>
       </div>
-      <div class="collapse-content lg:hidden z-1">
-        <ul class="menu">
-          {collections.map((collection, index) => (
-            <li>
-              <button
-                type="button"
-                data-collection-button={index}
-                class="btn btn-ghost btn-sm justify-start"
-              >
-                {collection.name}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {collections.length > 1 && (
+        <div class="collapse-content lg:hidden z-1">
+          <ul class="menu">
+            {collections.map((collection, index) => (
+              <li>
+                <button
+                  type="button"
+                  data-collection-button={index}
+                  class="btn btn-ghost btn-sm justify-start"
+                >
+                  {collection.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
 
     <main class="mx-auto w-full max-w-7xl px-4 py-8">
@@ -143,9 +159,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
           <span class="badge badge-outline">{tag}</span>
         ))}
       </div>
-
-      <h2 id="collection-heading" class="text-2xl font-bold"></h2>
-      <p id="collection-description" class="py-2"></p>
 
       <div id="gallery" class="lg-justified"></div>
 
@@ -235,12 +248,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
       }>;
 
       const galleryEl = document.querySelector("#gallery") as HTMLElement;
-      const heading = document.querySelector(
-        "#collection-heading",
-      ) as HTMLElement;
-      const description = document.querySelector(
-        "#collection-description",
-      ) as HTMLElement;
       const prevButton = document.querySelector(
         "#prev-collection",
       ) as HTMLButtonElement;
@@ -251,13 +258,7 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
         ...document.querySelectorAll("[data-collection-button]"),
       ] as HTMLButtonElement[];
       const built = new Map();
-      if (
-        !galleryEl ||
-        !heading ||
-        !description ||
-        !prevButton ||
-        !nextButton
-      ) {
+      if (!galleryEl || !prevButton || !nextButton) {
         throw new Error("Gallery markup missing");
       }
 
@@ -322,8 +323,6 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
 
       function render(index: number, updateUrl: boolean): void {
         const collection = COLLECTIONS[index];
-        heading.textContent = collection.name;
-        description.textContent = collection.description;
         galleryEl.replaceChildren(...buildTriggers(index));
         instance.refresh();
 

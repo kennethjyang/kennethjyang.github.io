@@ -26,6 +26,7 @@ const thumbnail = thumbnailMedia(entry);
           alt={entry.data.name}
           width={thumbnail.width}
           height={thumbnail.height}
+          class="h-full w-full object-cover"
           loading="lazy"
           decoding="async"
           style={`object-position: ${entry.data.thumbnail.focus.x}% ${entry.data.thumbnail.focus.y}%`}

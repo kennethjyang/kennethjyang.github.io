@@ -207,14 +207,5 @@ const categories = ["Portrait", "Fashion", "Music", "Event"];
       applyFilter(categoryFromUrl());
     </script>
     <BackToTop />
-    <script is:inline>
-      document
-        .querySelectorAll("input.theme-controller")
-        .forEach((controller) => {
-          controller.checked = window.matchMedia(
-            "(prefers-color-scheme: dark)",
-          ).matches;
-        });
-    </script>
   </body>
 </html>
