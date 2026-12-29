@@ -9,6 +9,17 @@ import { getPhotoshoots } from "../../lib/photoshoots";
 
 const photoshoots = await getPhotoshoots();
 const categories = ["Portrait", "Fashion", "Music", "Event"];
+const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photography Booking]: <describe your photoshoot>")}&body=${encodeURIComponent(
+  [
+    "- Name:",
+    "- Start date:",
+    "- Start time:",
+    "- Booking duration:",
+    "- Location:",
+    "- Description of photoshoot:",
+    "- Additional notes or requests:",
+  ].join("\n"),
+)}`;
 ---
 
 <html lang="en">
@@ -116,7 +127,9 @@ const categories = ["Portrait", "Fashion", "Music", "Event"];
             Portrait, Fashion, Music, and Events Photography
           </h1>
           <p class="py-4">$100 / hour</p>
-          <button class="btn btn-primary">Book Now</button>
+          <a href={bookingMailto} class="btn btn-primary">
+            Book Now
+          </a>
         </div>
       </div>
     </div>
