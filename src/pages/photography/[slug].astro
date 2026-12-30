@@ -47,9 +47,67 @@ const mailHref = `mailto:?subject=${encodeURIComponent(mailSubject)}`;
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <title>{galleryName} — Kenneth J. Yang Photography</title>
-    <style>
+    <style is:global>
       .lg-outer .lg-thumb-item {
         transition: none;
+      }
+
+      .media-caption .caption-grid {
+        display: none;
+      }
+
+      .media-caption .caption-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+      }
+
+      .media-caption .caption-item {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+      }
+
+      .media-caption .caption-icon {
+        flex: none;
+        width: 1em;
+        height: 1em;
+      }
+
+      .media-caption .caption-separator {
+        flex: none;
+        width: 0.45em;
+        height: 0.45em;
+        opacity: 0.6;
+      }
+
+      @media (min-width: 640px) {
+        .media-caption .caption-line {
+          display: none;
+        }
+
+        .media-caption .caption-grid {
+          display: grid;
+          grid-auto-flow: column;
+          grid-template-rows: repeat(3, minmax(1.5em, auto));
+          grid-template-columns: repeat(3, max-content);
+          width: max-content;
+          max-width: 100%;
+          margin: 0 auto;
+          row-gap: 0;
+        }
+
+        .media-caption .caption-cell {
+          display: flex;
+          align-items: center;
+          padding: 0.15rem 0.6rem;
+          min-width: 0;
+        }
+
+        .media-caption .caption-cell:nth-child(n + 4) {
+          border-left: 1px solid currentColor;
+        }
       }
     </style>
   </head>
