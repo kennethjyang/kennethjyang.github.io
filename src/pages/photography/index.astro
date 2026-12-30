@@ -78,11 +78,33 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
         </div>
         <div class="navbar-end hidden lg:flex items-center gap-2">
           <ThemeSwitcher />
-          <input
-            type="text"
-            placeholder="Search"
-            class="input w-64 lg:w-auto"
-          />
+          <div class="relative">
+            <input
+              type="text"
+              placeholder="Search"
+              class="input w-64 lg:w-auto pr-9"
+              data-search-input
+              aria-label="Search photoshoots by name"
+            />
+            <button
+              type="button"
+              class="btn btn-ghost btn-circle btn-xs absolute top-1/2 right-2 hidden -translate-y-1/2"
+              data-search-clear
+              aria-label="Clear search"
+            >
+              <svg
+                class="h-3 w-3"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M4 4l12 12M16 4L4 16" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -104,11 +126,33 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
             <ThemeSwitcher />
           </li>
           <li>
-            <input
-              type="text"
-              placeholder="Search"
-              class="input w-64 lg:w-auto"
-            />
+            <div class="relative">
+              <input
+                type="text"
+                placeholder="Search"
+                class="input w-64 lg:w-auto pr-9"
+                data-search-input
+                aria-label="Search photoshoots by name"
+              />
+              <button
+                type="button"
+                class="btn btn-ghost btn-circle btn-xs absolute top-1/2 right-2 hidden -translate-y-1/2"
+                data-search-clear
+                aria-label="Clear search"
+              >
+                <svg
+                  class="h-3 w-3"
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  aria-hidden="true"
+                >
+                  <path d="M4 4l12 12M16 4L4 16" />
+                </svg>
+              </button>
+            </div>
           </li>
         </ul>
       </div>
@@ -146,6 +190,8 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
     </main>
 
     <script>
+      import fuzzysort from "fuzzysort";
+
       const cards = document.querySelectorAll<HTMLElement>(
         "#photoshoot-grid article[data-tags]",
       );
@@ -153,8 +199,24 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
         document.querySelectorAll<HTMLButtonElement>("[data-category]");
       const allOptions =
         document.querySelectorAll<HTMLElement>("[data-all-option]");
+      const inputs = document.querySelectorAll<HTMLInputElement>(
+        "[data-search-input]",
+      );
+      const clears = document.querySelectorAll<HTMLButtonElement>(
+        "[data-search-clear]",
+      );
 
       const validCategories = new Set(["fashion", "music", "event"]);
+      const entries = Array.from(cards).map((card, index) => ({
+        card,
+        index,
+        name: card.dataset.name ?? "",
+      }));
+      const nameSnapshot = fuzzysort.snapshot(entries, {
+        key: (entry) => entry.name,
+      });
+      let category: string | null = null;
+      let query = "";
 
       function categoryFromUrl(): string | null {
         const value = new URLSearchParams(window.location.search).get(
@@ -163,10 +225,23 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
         return value !== null && validCategories.has(value) ? value : null;
       }
 
-      function applyFilter(category: string | null) {
-        cards.forEach((card) => {
+      function matchingIndices(q: string): Set<number> {
+        if (q === "") return new Set(entries.map((entry) => entry.index));
+        return new Set(
+          fuzzysort
+            .go(q, nameSnapshot, { limit: 0 })
+            .map((result) => result.obj.index),
+        );
+      }
+
+      function applyFilter(nextCategory: string | null) {
+        category = nextCategory;
+        const matches = matchingIndices(query);
+        entries.forEach(({ card, index }) => {
           const tags = card.dataset.tags?.split(" ") ?? [];
-          const visible = category === null || tags.includes(category);
+          const visible =
+            (category === null || tags.includes(category)) &&
+            matches.has(index);
           card.classList.toggle("hidden", !visible);
           card
             .querySelectorAll<HTMLElement>("[data-category-badge]")
@@ -188,16 +263,39 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
         );
       }
 
-      function updateUrl(category: string | null) {
+      function syncControls() {
+        inputs.forEach((input) => {
+          if (input.value !== query) input.value = query;
+        });
+        clears.forEach((clear) =>
+          clear.classList.toggle("hidden", query === ""),
+        );
+      }
+
+      function updateUrl(nextCategory: string | null) {
         const url = new URL(window.location.href);
-        if (category === null) {
+        if (nextCategory === null) {
           url.searchParams.delete("category");
         } else {
-          url.searchParams.set("category", category);
+          url.searchParams.set("category", nextCategory);
         }
         history.pushState(null, "", url);
       }
 
+      function setQuery(next: string) {
+        query = next;
+        syncControls();
+        applyFilter(category);
+      }
+
+      inputs.forEach((input) => {
+        input.addEventListener("input", () => {
+          if (input.value !== query) setQuery(input.value);
+        });
+      });
+      clears.forEach((clear) => {
+        clear.addEventListener("click", () => setQuery(""));
+      });
       buttons.forEach((button) => {
         button.addEventListener("click", () => {
           if (button.dataset.category === "all") {
@@ -205,9 +303,9 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
             updateUrl(null);
             return;
           }
-          const category = button.dataset.category ?? null;
+          const nextCategory = button.dataset.category ?? null;
           const active = button.classList.contains("active");
-          const next = active ? null : category;
+          const next = active ? null : nextCategory;
           applyFilter(next);
           updateUrl(next);
         });
