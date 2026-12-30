@@ -1,0 +1,320 @@
+---
+import "../../styles/global.css";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/camera.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <title>Client Photography Release Form — Kenneth J. Yang Photography</title>
+    <style>
+      @media print {
+        .release-interactive {
+          display: none !important;
+        }
+        .release-print-only {
+          display: block !important;
+        }
+        .release-print-only img {
+          display: block !important;
+        }
+        .release-agreement {
+          display: block !important;
+        }
+        html,
+        body {
+          background: white !important;
+          color: black !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="navbar bg-base-200 shadow-sm release-interactive">
+      <a href="/photography/" class="btn btn-ghost text-xl">
+        Kenneth J. Yang Photography
+      </a>
+    </div>
+
+    <main class="mx-auto w-full max-w-3xl px-4 py-8">
+      <section class="release-agreement" aria-labelledby="agreement-heading">
+        <h1 id="agreement-heading" class="text-4xl font-bold">
+          Client Photography Release Form
+        </h1>
+        <p class="pt-2 text-xl">Kenneth J. Yang Photography</p>
+        <p class="pt-4 leading-relaxed">
+          AGREEMENT: High-resolution professional photos and short video clips
+          of the client.
+        </p>
+        <h2 class="pt-6 text-2xl font-bold">TERMS</h2>
+        <div class="space-y-4 pt-4 leading-relaxed">
+          <p>
+            <strong>Permission.</strong> I give Kenneth J. Yang (the
+            “Photographer”) permission to use photos and video of me from the
+            shoot above (the “Images”) in any media, worldwide, for any lawful
+            purpose, including portfolio, website, social media, advertising,
+            editorial and commercial use.
+          </p>
+          <p>
+            <strong>Editing.</strong> The Photographer may crop, retouch,
+            combine or otherwise edit the Images, and does not need my approval
+            of the final Images or any text used with them.
+          </p>
+          <p>
+            <strong>Ownership.</strong> The Photographer owns the Images,
+            including all copyrights. I may use Images the Photographer gives me
+            in my personal portfolio and social media, but I may not sell or
+            license them.
+          </p>
+          <p>
+            <strong>Release.</strong> I release the Photographer from any claims
+            related to the use of the Images, including invasion of privacy,
+            right of publicity and defamation.
+          </p>
+          <p>
+            <strong>Binding.</strong> This release is irrevocable and binds my
+            heirs, legal representatives and assigns.
+          </p>
+          <p>
+            I have read and understand this release, and I am at least 18 years
+            old.
+          </p>
+        </div>
+      </section>
+
+      <section class="release-print-only hidden pt-10" aria-label="Signatures">
+        <h2 class="text-2xl font-bold">SIGNATURES</h2>
+        <div class="grid gap-10 pt-6 sm:grid-cols-2">
+          <div>
+            <img
+              id="print-client-signature"
+              alt="Client signature"
+              class="h-16 w-full object-contain object-left"
+            />
+            <p class="border-t border-black pt-1">Client Signature</p>
+            <p class="pt-6">
+              Client Printed Name: <span id="print-client-name"></span>
+            </p>
+            <p class="pt-2">
+              Email or Phone: <span id="print-client-contact"></span>
+            </p>
+            <p class="pt-2">
+              Date: <span id="print-client-date"></span>
+            </p>
+          </div>
+          <div>
+            <div class="h-16"></div>
+            <p class="border-t border-black pt-1">Photographer Signature</p>
+            <p class="pt-6">Date:</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="release-interactive pt-10" aria-labelledby="sign-heading">
+        <h2 id="sign-heading" class="text-2xl font-bold">
+          Sign the agreement
+        </h2>
+        <fieldset class="fieldset">
+          <legend>Signature</legend>
+          <canvas
+            id="signature-canvas"
+            width="800"
+            height="200"
+            class="h-48 w-full touch-none rounded-lg border border-base-300 bg-white"
+          ></canvas>
+          <div class="flex justify-end pt-2">
+            <button
+              id="clear-signature"
+              type="button"
+              class="btn btn-warning"
+              disabled
+            >
+              Clear signature
+            </button>
+          </div>
+        </fieldset>
+        <fieldset class="fieldset">
+          <label for="client-name">Printed name</label>
+          <input
+            id="client-name"
+            name="client-name"
+            type="text"
+            autocomplete="name"
+            class="input w-full"
+          />
+        </fieldset>
+        <fieldset class="fieldset">
+          <label for="client-contact">Email or phone</label>
+          <input
+            id="client-contact"
+            name="client-contact"
+            type="text"
+            autocomplete="email"
+            class="input w-full"
+          />
+        </fieldset>
+      </section>
+
+      <section class="release-interactive pt-10">
+        <div>
+          <button id="download-button" type="button" class="btn btn-primary">
+            Download
+          </button>
+        </div>
+      </section>
+
+      <section class="release-interactive pt-10" aria-labelledby="send-heading">
+        <h2 id="send-heading" class="text-2xl font-bold">
+          Send
+        </h2>
+        <div class="pt-4">
+          <a
+            id="send-link"
+            href="mailto:kjy@is88.com"
+            class="btn btn-secondary pointer-events-none opacity-50"
+            aria-disabled="true"
+            tabindex="-1"
+          >
+            Send it to Kenneth
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const canvas = document.getElementById(
+        "signature-canvas",
+      ) as HTMLCanvasElement;
+      const context = canvas.getContext("2d");
+      const nameInput = document.getElementById(
+        "client-name",
+      ) as HTMLInputElement;
+      const contactInput = document.getElementById(
+        "client-contact",
+      ) as HTMLInputElement;
+      const sendLink = document.getElementById(
+        "send-link",
+      ) as HTMLAnchorElement;
+      const downloadButton = document.getElementById(
+        "download-button",
+      ) as HTMLButtonElement;
+      const clearButton = document.getElementById(
+        "clear-signature",
+      ) as HTMLButtonElement;
+
+      if (context) {
+        context.strokeStyle = "#000";
+        context.lineWidth = 2;
+        context.lineCap = "round";
+        context.lineJoin = "round";
+
+        let drawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const position = (event: PointerEvent) => {
+          const rect = canvas.getBoundingClientRect();
+          return {
+            x: ((event.clientX - rect.left) / rect.width) * canvas.width,
+            y: ((event.clientY - rect.top) / rect.height) * canvas.height,
+          };
+        };
+
+        canvas.addEventListener("pointerdown", (event) => {
+          drawing = true;
+          const point = position(event);
+          lastX = point.x;
+          lastY = point.y;
+          canvas.setPointerCapture(event.pointerId);
+        });
+        canvas.addEventListener("pointermove", (event) => {
+          if (!drawing) return;
+          const point = position(event);
+          context.beginPath();
+          context.moveTo(lastX, lastY);
+          context.lineTo(point.x, point.y);
+          context.stroke();
+          lastX = point.x;
+          lastY = point.y;
+        });
+        const stopDrawing = () => {
+          drawing = false;
+        };
+        canvas.addEventListener("pointerup", stopDrawing);
+        canvas.addEventListener("pointercancel", stopDrawing);
+        canvas.addEventListener("pointerup", syncPrintBlock);
+        canvas.addEventListener("pointercancel", syncPrintBlock);
+      }
+
+      const updateMailto = () => {
+        const subject = `Client photography release form: ${nameInput.value}`;
+        sendLink.href = `mailto:kjy@is88.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent("Attach the completed release form and send the email!")}`;
+      };
+      nameInput.addEventListener("input", updateMailto);
+      sendLink.addEventListener("click", updateMailto);
+      const enableSend = () => {
+        sendLink.classList.remove("pointer-events-none", "opacity-50");
+        sendLink.removeAttribute("aria-disabled");
+        sendLink.removeAttribute("tabindex");
+      };
+      function syncPrintBlock() {
+        const signature = document.getElementById(
+          "print-client-signature",
+        ) as HTMLImageElement;
+        signature.src = canvas.toDataURL("image/png");
+        (
+          document.getElementById("print-client-name") as HTMLElement
+        ).textContent = nameInput.value;
+        (
+          document.getElementById("print-client-contact") as HTMLElement
+        ).textContent = contactInput.value;
+        (
+          document.getElementById("print-client-date") as HTMLElement
+        ).textContent = new Date().toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
+      }
+      const hasInk = () => {
+        if (!context) return false;
+        const pixels = context.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height,
+        ).data;
+        for (let i = 3; i < pixels.length; i += 4) {
+          if (pixels[i] > 0) return true;
+        }
+        return false;
+      };
+      const syncClearButton = () => {
+        clearButton.disabled = !hasInk();
+      };
+      canvas.addEventListener("pointermove", syncPrintBlock);
+      nameInput.addEventListener("input", syncPrintBlock);
+      contactInput.addEventListener("input", syncPrintBlock);
+      clearButton.addEventListener("click", () => {
+        if (context) {
+          context.clearRect(0, 0, canvas.width, canvas.height);
+          syncPrintBlock();
+          syncClearButton();
+        }
+      });
+      canvas.addEventListener("pointerup", syncClearButton);
+      canvas.addEventListener("pointercancel", syncClearButton);
+      updateMailto();
+
+      downloadButton.addEventListener("click", () => {
+        syncPrintBlock();
+        enableSend();
+        window.print();
+      });
+      window.addEventListener("beforeprint", syncPrintBlock);
+      syncPrintBlock();
+    </script>
+  </body>
+</html>
