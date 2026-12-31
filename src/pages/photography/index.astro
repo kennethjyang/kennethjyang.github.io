@@ -171,9 +171,45 @@ const bookingMailto = `mailto:kjy@is88.com?subject=${encodeURIComponent("[Photog
             Portrait, Fashion, Music, and Events Photography
           </h1>
           <p class="py-4">$100 / hour</p>
-          <a href={bookingMailto} class="btn btn-primary">
-            Book Now
-          </a>
+          <div class="flex flex-wrap gap-3">
+            <a href={bookingMailto} class="btn btn-primary">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M16 2v4M8 2v4M3 10h18"
+                />
+              </svg>
+              Book Now
+            </a>
+            <a href="/photography/release/" class="btn btn-secondary">
+              <svg
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-5 w-5"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"
+                />
+              </svg>
+              Sign Release Form
+            </a>
+          </div>
         </div>
       </div>
     </div>
