@@ -1,5 +1,6 @@
 ---
 import "../../styles/global.css";
+import ThemeSwitcher from "../../components/ThemeSwitcher.astro";
 ---
 
 <html lang="en">
@@ -33,9 +34,14 @@ import "../../styles/global.css";
   </head>
   <body>
     <div class="navbar bg-base-200 shadow-sm release-interactive">
-      <a href="/photography/" class="btn btn-ghost text-xl">
-        Kenneth J. Yang Photography
-      </a>
+      <div class="navbar-start">
+        <a href="/photography/" class="btn btn-ghost text-xl">
+          Kenneth J. Yang Photography
+        </a>
+      </div>
+      <div class="navbar-end flex items-center gap-2">
+        <ThemeSwitcher />
+      </div>
     </div>
 
     <main class="mx-auto w-full max-w-3xl px-4 py-8">

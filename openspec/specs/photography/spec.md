@@ -499,7 +499,7 @@ The site SHALL provide a static client release form page at `/photography/releas
 
 ### Requirement: Release form navigation
 
-The release form page SHALL have a navigation bar containing only the “Kenneth J. Yang Photography” title link to `/photography/`.
+The release form page SHALL have a navigation bar containing the “Kenneth J. Yang Photography” title link to `/photography/` and the shared theme switcher at the end of the bar. No other navigation items SHALL be present.
 
 #### Scenario: Return to photography page
 
@@ -509,7 +509,7 @@ The release form page SHALL have a navigation bar containing only the “Kenneth
 #### Scenario: Release form navigation content
 
 - **WHEN** the release form page renders its navigation bar
-- **THEN** no navigation items other than the photography title link are present
+- **THEN** the navigation bar contains the photography title link and the shared theme switcher at the end of the bar, with no other navigation items
 
 ### Requirement: Read this agreement section
 
