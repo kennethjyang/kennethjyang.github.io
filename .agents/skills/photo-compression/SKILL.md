@@ -65,12 +65,12 @@ pnx --package sharp-cli sharp -i "$FILE" -o "$OUT_DIR" -f avif -- resize - 720 -
 ## Videos — ffmpeg: video → AV1 MP4 (720px longest edge)
 
 ```bash
-ffmpeg -y -i "$FILE" -vf "scale='min(720,iw)':-2:flags=lanczos,format=yuv420p,setsar=1:1" \
+ffmpeg -y -i "$FILE" -vf "scale='if(gt(iw,ih),min(720,iw),-2)':'if(gt(iw,ih),-2,min(720,ih))':flags=lanczos,format=yuv420p,setsar=1:1" \
   -c:v libsvtav1 -crf 30 -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -color_range tv \
   -c:a aac -b:a 128k -movflags +faststart "$OUT_DIR/$(basename "$FILE" .mp4).mp4"
 ```
 
-- `scale='min(720,iw)':-2` caps the width at 720 and preserves aspect ratio (never crops/stretches). For landscape sources, cap the height instead: `scale='-2:min(720,ih)':flags=lanczos`.
+- The `scale` expression caps the **longest edge** at 720px: the larger dimension is clamped to 720 and the other is derived (`-2`) to preserve aspect ratio (never crops/stretches). Do not cap width alone — a portrait 2160×3840 source would come out 720×1280, whose longest edge is 1280, not 720.
 - Drop `-c:a aac -b:a 128k` for silent clips, or use `-an`. Re-encode audio to AAC — do not assume the source audio codec survives into the MP4.
 - Verified on a 2160×3840 H.264 source → 720×1280 AV1 MP4 with AAC audio, `+faststart`.
 - Note: libsvtav1 does not write `color_primaries`/`color_transfer` into the MP4 header in this build (they report `unknown` via ffprobe), even with the flags above. The stream is BT.709 YUV 4:2:0; treat the flags as belt-and-braces, not a guarantee.
