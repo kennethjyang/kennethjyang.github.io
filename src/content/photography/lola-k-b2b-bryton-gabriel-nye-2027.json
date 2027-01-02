@@ -5,10 +5,10 @@
   "purchaseLink": "https://buy.stripe.com/7sYcN7ctEdfw0Rd4yj8ww01",
   "thumbnail": {
     "collection": 0,
-    "media": 0,
+    "media": 100,
     "focus": {
       "x": 50,
-      "y": 50
+      "y": 40
     }
   },
   "collections": [
